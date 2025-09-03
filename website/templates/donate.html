@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+
+<!-- Donate Hero Section -->
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center" 
+         style="background-image: url('{% static 'images/donate_hero.png' %}');">
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 text-white max-w-4xl px-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">{{ page.hero_title }}</h1>
+        <p class="text-lg md:text-xl font-light">{{ page.hero_subtitle }}</p>
+    </div>
+</section>
+
+<!-- Donation Options Section -->
+<section class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">{{ page.options_title }}</h2>
+        <p class="text-gray-600 mb-12 max-w-3xl mx-auto">{{ page.options_subtitle }}</p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            {% for donation in donations %}
+            <div class="donation-option bg-white p-6 rounded-2xl shadow-lg border-2 border-transparent hover:border-[#FF6E19] transition duration-300 transform hover:-translate-y-2 cursor-pointer" data-amount="{{ donation.amount }}">
+                <i class="{{ donation.icon_class }} text-5xl text-[#00A859] mb-4"></i>
+                <h3 class="text-3xl font-extrabold text-gray-900 mb-1">N{{ donation.amount|intcomma }}</h3>
+                <p class="text-md text-gray-600">{{ donation.description|safe }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Custom Donation Form -->
+        <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">{{ page.form_title }}</h3>
+            <form action="#" method="POST" class="space-y-6">
+                <div>
+                    <label for="amount" class="sr-only">Enter Amount in Naira (N)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-500 font-bold text-xl">N</span>
+                        </div>
+                        <input type="number" name="amount" id="amount" placeholder="Enter Amount" required
+                               class="block w-full rounded-md border-gray-300 shadow-sm focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859] p-4 pl-10 text-xl font-semibold">
+                    </div>
+                </div>
+                <div>
+                    <button type="submit" 
+                            class="w-full bg-[#FF6E19] hover:bg-[#E56300] text-white font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg">
+                        <i class="fas fa-hand-holding-heart mr-2"></i> {{ page.button_text }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const donationCards = document.querySelectorAll('.donation-option');
+        const amountInput = document.getElementById('amount');
+
+        donationCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const amount = card.dataset.amount;
+                amountInput.value = amount;
+            });
+        });
+    });
+</script>
+
+{% endblock content %}

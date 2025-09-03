@@ -1,0 +1,332 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section with an Image Carousel -->
+<section id="hero" class="relative w-full h-screen flex items-center justify-center text-center text-white overflow-hidden">
+    <!-- Carousel Container -->
+    <div class="absolute inset-0 z-0">
+        <div id="hero-carousel" class="w-full h-full">
+            <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                <img src="{% static 'images/obihero.png' %}" alt="Obi-Care Hero Image 1" class="w-full h-full object-cover">
+            </div>
+            <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                <img src="{% static 'images/obihero1.png' %}" alt="Obi-Care Hero Image 2" class="w-full h-full object-cover">
+            </div>
+            <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                <img src="{% static 'images/obihero2.png' %}" alt="Obi-Care Hero Image 3" class="w-full h-full object-cover">
+            </div>
+            <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                <img src="{% static 'images/obihero3.png'}" alt="Obi-Care Hero Image 4" class="w-full h-full object-cover">
+            </div>
+            <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                <img src="{% static 'images/obihero4.png' %}" alt="Obi-Care Hero Image 5" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay and Content -->
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 text-white max-w-4xl px-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">Empowering Communities. <br class="hidden sm:inline">Transforming Lives.</h1>
+        <p class="text-lg md:text-xl mb-8 font-light">The Obi-Care Foundation is committed to making a tangible impact on Nigerian communities through strategic initiatives in health, education, and social empowerment.</p>
+        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <a href="{% url 'projects' %}" class="bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">Learn More About Our Work</a>
+            <a href="{% url 'donate' %}" class="bg-transparent border-2 border-white hover:bg-white hover:text-[#00A859] text-white font-semibold py-3 px-8 rounded-full transition duration-300">Donate Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- "Our Focus" Section - Key Focus Areas with Scroll Animations -->
+<section id="what-we-do" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-2">Our Focus</h2>
+        <p class="text-gray-600 mb-12 max-w-2xl mx-auto">Our work is guided by core principles that drive us to create a better future for Nigerian communities.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Focus Area 1: Health -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
+                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
+                    <i class="fas fa-hand-holding-medical text-5xl text-[#00A859]"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Improve Healthcare Access</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We provide free medical services, health screenings, and preventative care to rural and underserved populations to improve their well-being.</p>
+            </div>
+
+            <!-- Focus Area 2: Education -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
+                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
+                    <i class="fas fa-graduation-cap text-5xl text-[#00A859]"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Promote Quality Education</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We invest in educational infrastructure and offer scholarships and digital literacy training to empower the next generation for success.</p>
+            </div>
+
+            <!-- Focus Area 3: Empowerment -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
+                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
+                    <i class="fas fa-hands-helping text-5xl text-[#00A859]"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Foster Economic Empowerment</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We create skill acquisition programs and provide micro-grants to support local entrepreneurs and small businesses, fostering self-reliance.</p>
+            </div>
+
+            <!-- New Focus Area: Care for the Less Privileged -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
+                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
+                    <i class="fas fa-hand-holding-heart text-5xl text-[#00A859]"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Support the Less Privileged</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We provide essential support, including food, clothing, and shelter to widows, orphans, and others who are unable to care for themselves due to hardship.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- "Our Impact" Section - Animated Counters -->
+<section id="impact" class="py-20 bg-[#00A859] text-white">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold mb-12">Our Impact in Numbers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
+                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
+                    <i class="fas fa-users text-3xl"></i>
+                </div>
+                <h3 id="stat1" class="text-5xl font-extrabold mb-1" data-target="50">0</h3>
+                <p class="text-lg font-medium">Communities Served</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
+                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
+                    <i class="fas fa-handshake text-3xl"></i>
+                </div>
+                <h3 id="stat2" class="text-5xl font-extrabold mb-1" data-target="7500">0</h3>
+                <p class="text-lg font-medium">Health Consultations</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
+                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
+                    <i class="fas fa-graduation-cap text-3xl"></i>
+                </div>
+                <h3 id="stat3" class="text-5xl font-extrabold mb-1" data-target="1200">0</h3>
+                <p class="text-lg font-medium">Scholars Supported</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
+                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
+                    <i class="fas fa-clipboard-list text-3xl"></i>
+                </div>
+                <h3 id="stat4" class="text-5xl font-extrabold mb-1" data-target="20">0</h3>
+                <p class="text-lg font-medium">Projects Completed</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest News Section -->
+<section id="latest-news" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-2">Latest News</h2>
+        <p class="text-gray-600 mb-12 max-w-2xl mx-auto">Stay up-to-date with our latest initiatives, events, and success stories.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for article in news_articles %}
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                {% if article.featured_image %}
+                    <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" class="w-full h-48 object-cover">
+                {% else %}
+                    <img src="https://placehold.co/600x400/E5E7EB/6B7280?text=No+Image" alt="Placeholder Image" class="w-full h-48 object-cover">
+                {% endif %}
+                <div class="p-6 text-left">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ article.title|title|truncatewords:5|safe }}</h3>
+                    <p class="text-sm text-gray-500 mb-4">{{ article.published_date|date:"F j, Y" }}</p>
+                    <p class="text-gray-700 mb-4">{{ article.excerpt|truncatewords:20|safe }}</p>
+                    <a href="{% url 'news_detail' pk=article.pk %}" class="text-[#00A859] hover:text-[#008B48] font-semibold transition duration-300">Read More &rarr;</a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="col-span-full text-center text-gray-500">No recent news articles to display.</p>
+            {% endfor %}
+        </div>
+        <div class="mt-12">
+            <a href="{% url 'news_events' %}" class="bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">View All News</a>
+        </div>
+    </div>
+</section>
+
+<!-- Updated: Upcoming Projects & Events Section (Limited to 2 Cards) -->
+<section id="upcoming-projects" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-2">Upcoming Projects & Events</h2>
+        <p class="text-gray-600 mb-12 max-w-2xl mx-auto">See how we're building the future, one project at a time.</p>
+
+        <!-- The for loop below will only iterate over the first 2 items provided by the Django view -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {% for project in upcoming_projects %}
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden md:flex flex-row md:items-center transform hover:scale-[1.01] transition duration-300">
+                <!-- Corrected: Using the `project.image.url` to display the image -->
+                <img src="{% if project.featured_image %}{{ project.featured_image.url }}{% else %}https://placehold.co/600x400/E5E7EB/6B7280?text={{ project.title|urlencode }}{% endif %}" alt="{{ project.title }}" class="w-full md:w-1/2 h-64 object-cover">
+                <div class="p-6 text-left md:w-1/2">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">{{ project.title|title|safe }}</h3>
+                    <p class="text-gray-500 mb-4">{{ project.start_date|date:"F j, Y" }}</p>
+                    <p class="text-gray-700 mb-4">{{ project.description|truncatewords:30|safe }}</p>
+                    <a href="{% url 'project_detail' pk=project.pk %}" class="text-[#00A859] hover:text-[#008B48] font-semibold transition duration-300">Read More &rarr;</a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="col-span-full text-center text-gray-500">No upcoming projects or events to display. Please add some to your Django view to see them here!</p>
+            {% endfor %}
+        </div>
+        
+        <!-- "See More" button for projects -->
+        <div class="mt-12">
+            <a href="{% url 'projects' %}" class="bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">See More Upcoming Events</a>
+        </div>
+    </div>
+</section>
+
+<!-- Updated: Testimonials Section (Limited to 3 Cards) -->
+<section id="testimonials" class="py-20 bg-white">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-2">What People Say About Us</h2>
+        <p class="text-gray-600 mb-12 max-w-2xl mx-auto">Hear from those who have been positively impacted by our work.</p>
+
+        <!-- The for loop below will only iterate over the first 3 items provided by the Django view -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for testimonial in testimonials %}
+            <div class="bg-gray-100 p-8 rounded-2xl shadow-lg relative pt-20 flex flex-col justify-center">
+                <img src="{% if testimonial.featured_image %}{{ testimonial.featured_image.url }}{% else %}https://placehold.co/100x100/E5E7EB/6B7280?text={{ testimonial.title|first|upper }}{% endif %}" alt="{{ testimonial.title }}" class="w-24 h-24 rounded-full mx-auto absolute inset-x-0 -top-12 z-10 shadow-lg object-cover border-4 border-white">
+                <blockquote class="text-lg md:text-xl text-gray-700 italic mt-4">
+                    {{ testimonial.content|striptags|truncatewords:25|safe }}
+                </blockquote>
+                <p class="mt-4 text-gray-900 font-semibold">- {{ testimonial.title|safe }}</p>
+                <p class="text-sm text-gray-500">Success Story</p>
+            </div>
+            {% empty %}
+            <p class="col-span-full text-center text-gray-500">No testimonials to display. Please add some success stories to see them here!</p>
+            {% endfor %}
+        </div>
+        
+        <!-- "See More" button for testimonials -->
+        <div class="mt-12">
+            <a href="{% url 'success_stories' %}" class="bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">See More Success Stories</a>
+        </div>
+    </div>
+</section>
+
+<!-- "Get Involved" Section - Call to Action -->
+<section id="get-involved" class="py-20 bg-white">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Join Our Mission to Create Lasting Change</h2>
+        <p class="text-gray-600 mb-12 max-w-3xl mx-auto">Every action, no matter how small, has the power to transform lives. Your support helps us continue our vital work and expand our reach.</p>
+
+        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+            <a href="{% url 'donate' %}" class="px-8 py-4 bg-[#FF6E19] text-white rounded-full font-semibold text-lg shadow-lg hover:bg-[#E56300] transition duration-300 transform hover:scale-105">
+                <i class="fas fa-hand-holding-usd mr-2"></i> Donate Now
+            </a>
+            <a href="{% url 'volunteer' %}" class="px-8 py-4 bg-gray-200 text-gray-800 rounded-full font-semibold text-lg shadow-lg hover:bg-gray-300 transition duration-300 transform hover:scale-105">
+                <i class="fas fa-hands-heart mr-2"></i> Become a Volunteer
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hero Carousel
+        const heroItems = document.querySelectorAll('#hero-carousel .carousel-item');
+        let currentHero = 0;
+        function showHero(index) {
+            heroItems.forEach((item, i) => {
+                item.classList.remove('opacity-100');
+                item.classList.add('opacity-0');
+            });
+            heroItems[index].classList.remove('opacity-0');
+            heroItems[index].classList.add('opacity-100');
+        }
+        showHero(0);
+        setInterval(() => {
+            currentHero = (currentHero + 1) % heroItems.length;
+            showHero(currentHero);
+        }, 5000);
+
+        // Our Focus Section Scroll Animation
+        const focusCards = document.querySelectorAll('.focus-card');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        focusCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+            observer.observe(card);
+        });
+
+        // Our Impact Section & Counter Animation
+        const impactSection = document.getElementById('impact');
+        const statCounters = document.querySelectorAll('#impact h3[data-target]');
+        
+        const impactObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate the numbers
+                    statCounters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const speed = 200; // The lower the number, the faster the counter
+                        let current = 0;
+                        const updateCount = () => {
+                            const increment = target / speed;
+                            if (current < target) {
+                                current += increment;
+                                counter.innerText = Math.ceil(current);
+                                setTimeout(updateCount, 10);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        impactObserver.observe(impactSection);
+    });
+</script>
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .focus-card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .animate-fadeInUp {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+</style>
+{% endblock extra_js %}

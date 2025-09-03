@@ -1,0 +1,15 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+    path('projects/', views.projects, name='projects'),
+    path('projects/<int:pk>/', views.project_detail, name='project_detail'),
+    path('success-stories/', views.success_stories, name='success_stories'),
+    path('news/', views.news_events, name='news_events'),
+    path('news/<int:pk>/', views.news_detail, name='news_detail'),
+    path('contact/', views.contact, name='contact'),
+    path('donate/', views.donate, name='donate'),
+    path('volunteer/', views.volunteer, name='volunteer'),
+]

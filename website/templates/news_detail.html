@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<script>
+    // A simple function to parse video URLs and get the embed URL
+    function getEmbedUrl(url) {
+        if (url.includes('youtube.com') || url.includes('youtu.be')) {
+            const videoId = url.split('v=')[1] || url.split('/').pop();
+            return `https://www.youtube.com/embed/${videoId}`;
+        } else if (url.includes('vimeo.com')) {
+            const videoId = url.split('/').pop();
+            return `https://player.vimeo.com/video/${videoId}`;
+        } else if (url.includes('facebook.com')) {
+            return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}`;
+        }
+        return null;
+    }
+</script>
+
+<!-- News Detail Hero Section with Background Image -->
+{% if news_article.featured_image %}
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center text-white" 
+         style="background-image: url('{{ news_article.featured_image.url }}');">
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 max-w-4xl px-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">{{ news_article.title|title|safe }}</h1>
+        <p class="text-lg md:text-xl font-light">Published on {{ news_article.published_date|date:"F j, Y" }}</p>
+    </div>
+</section>
+{% else %}
+<!-- Fallback section if no featured image is available -->
+<section class="relative w-full py-24 bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4 text-center">{{ news_article.title|title|safe }}</h1>
+        <p class="text-sm md:text-base text-gray-600 dark:text-gray-400 text-center mb-8">
+            Published on {{ news_article.published_date|date:"F j, Y" }}
+        </p>
+    </div>
+</section>
+{% endif %}
+
+<!-- Main Article Content -->
+<article class="container mx-auto px-6 py-12 max-w-4xl">
+    <div class="prose prose-lg dark:prose-invert max-w-none">
+        {{ news_article.content|safe }}
+    </div>
+</article>
+
+<!-- Gallery Section -->
+{% if gallery_items %}
+<section class="bg-gray-100 dark:bg-gray-900 py-16">
+    <div class="container mx-auto px-6 max-w-6xl">
+        <h2 class="text-3xl font-bold text-center mb-10 text-gray-900 dark:text-white">Photo Gallery</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            {% for item in gallery_items %}
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden p-4">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.caption|default:'Gallery image' }}" class="w-full h-64 object-cover rounded-xl mb-4">
+                {% elif item.video_file %}
+                    <video controls class="w-full h-64 object-cover rounded-xl mb-4">
+                        <source src="{{ item.video_file.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% elif item.video_url %}
+                    <div class="relative w-full" style="padding-top: 56.25%;">
+                        <iframe 
+                            class="absolute top-0 left-0 w-full h-full rounded-xl" 
+                            src="{{ item.video_url }}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                {% endif %}
+
+                {% if item.caption %}
+                    <p class="text-center mt-2 text-gray-600 dark:text-gray-400">{{ item.caption }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Back to News & Events Link -->
+<div class="container mx-auto px-6 mt-8 mb-16 max-w-4xl text-center">
+    <a href="{% url 'news_events' %}" class="inline-block bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition duration-300">
+        <i class="fas fa-arrow-left mr-2"></i> Back to News & Events
+    </a>
+</div>
+
+{% endblock %}

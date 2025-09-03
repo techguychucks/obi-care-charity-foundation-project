@@ -1,0 +1,221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Obi-Care Charity Foundation{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/tailwind_output.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #00A859;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .donate-button {
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+        .donate-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col items-start">
+                <a href="{% url 'home' %}" class="flex items-center">
+                    <img src="{% static 'images/obicarelogo.png' %}" alt="Obi-Care Logo" class="h-16">
+                </a>
+                <div class="inline-block bg-gray-200 text-gray-600 rounded-full px-2 py-0.5 mt-1 text-xs font-semibold">
+                    RC: 7804394
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-12">
+                <a href="{% url 'home' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Home</a>
+                <a href="{% url 'about' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">About Us</a>
+                <a href="{% url 'projects' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Projects</a>
+                <a href="{% url 'success_stories' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Success Stories</a>
+                <a href="{% url 'news_events' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">News & Events</a>
+                <a href="{% url 'contact' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Contact Us</a>
+            </div>
+
+            <div class="flex items-center">
+                <a href="{% url 'donate' %}" class="hidden md:inline-block px-8 py-3 bg-[#00A859] text-white rounded-full font-semibold shadow-lg hover:bg-[#008B48] donate-button text-lg">
+                    Donate Now
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
+                    <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md py-4">
+            <div class="flex flex-col items-center space-y-4">
+                <a href="{% url 'home' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Home</a>
+                <a href="{% url 'about' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">About Us</a>
+                <a href="{% url 'projects' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Projects</a>
+                <a href="{% url 'success_stories' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Success Stories</a>
+                <a href="{% url 'news_events' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">News & Events</a>
+                <a href="{% url 'contact' %}" class="text-gray-600 hover:text-[#00A859] nav-link text-lg">Contact Us</a>
+                <a href="{% url 'donate' %}" class="w-2/3 px-6 py-3 bg-[#00A859] text-white rounded-full font-semibold shadow-lg hover:bg-[#008B48] text-center text-lg">Donate Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="min-h-screen">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <footer class="bg-[#2a2a2a] text-gray-300 py-16 mt-20">
+        <div class="container mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-y-8 md:gap-x-16">
+            <div class="space-y-4">
+                <a href="{% url 'home' %}" class="flex items-center">
+                    <img src="{% static 'images/obicarelogo.png' %}" alt="Obi-Care Logo" class="h-12">
+                </a>
+                <p class="text-sm leading-relaxed">Committed to empowering communities and creating sustainable development in Nigeria.</p>
+            </div>
+            
+            <div>
+                <h3 class="font-bold text-white text-lg mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'about' %}" class="text-sm hover:text-green-500 transition duration-300">About Us</a></li>
+                    <li><a href="{% url 'projects' %}" class="text-sm hover:text-green-500 transition duration-300">Projects</a></li>
+                    <li><a href="{% url 'news_events' %}" class="text-sm hover:text-green-500 transition duration-300">News & Events</a></li>
+                    <li><a href="{% url 'contact' %}" class="text-sm hover:text-green-500 transition duration-300">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="font-bold text-white text-lg mb-4">Contact Info</h3>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-[#00A859] mr-3"></i>
+                        <span>123 Obi-Care Plaza, Ikeja, Lagos, Nigeria</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-[#00A859] mr-3"></i>
+                        <span>info@obicare.org</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone-alt text-[#00A859] mr-3"></i>
+                        <span>+234 800 123 4567</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-white text-lg mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="https://web.facebook.com/groups/1029531181732735" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#00A859] transition duration-300 transform hover:scale-110">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-[#00A859] transition duration-300 transform hover:scale-110">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-[#00A859] transition duration-300 transform hover:scale-110">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-[#00A859] transition duration-300 transform hover:scale-110">
+                        <i class="fab fa-linkedin-in text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 mt-12 text-sm">
+            <p>&copy; 2025 Obicare Charity Foundation. All Rights Reserved.</p>
+            <p class="mt-2">RC: 7804394</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hero Image Carousel Script
+        document.addEventListener('DOMContentLoaded', () => {
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            let currentItem = 0;
+            const totalItems = carouselItems.length;
+
+            function showItem(index) {
+                carouselItems.forEach(item => {
+                    item.classList.remove('opacity-100');
+                    item.classList.add('opacity-0');
+                });
+                carouselItems[index].classList.remove('opacity-0');
+                carouselItems[index].classList.add('opacity-100');
+            }
+
+            function nextItem() {
+                currentItem = (currentItem + 1) % totalItems;
+                showItem(currentItem);
+            }
+
+            showItem(currentItem);
+            setInterval(nextItem, 5000);
+        });
+
+        // Number Counter Animation Script
+        // This function is defined inside a DOMContentLoaded event listener to ensure all HTML elements are loaded first.
+        document.addEventListener('DOMContentLoaded', function () {
+            const counters = document.querySelectorAll('[data-target]');
+            const speed = 200;
+
+            const animateCounter = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / speed;
+
+                const updateCount = () => {
+                    let current = +counter.innerText;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current + increment);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            };
+
+            const counterSection = document.getElementById('impact');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        counters.forEach(animateCounter);
+                        observer.unobserve(counterSection);
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+
+            if (counterSection) {
+                observer.observe(counterSection);
+            }
+        });
+    </script>
+</body>
+</html>

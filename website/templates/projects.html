@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Projects Hero Section -->
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center" 
+         style="background-image: url('{% static 'images/projects_hero.png' %}');">
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 text-white max-w-4xl px-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">Our Projects</h1>
+        <p class="text-lg md:text-xl font-light">See the work we're doing to create lasting change.</p>
+    </div>
+</section>
+
+<!-- Upcoming Projects Section -->
+<section class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-gray-900 text-center mb-12">Upcoming Initiatives</h2>
+        {% if upcoming_projects %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            {% for project in upcoming_projects %}
+            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="w-full h-64 object-cover rounded-t-2xl">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">{{ project.title|title|safe }}</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">{{ project.description|safe }}</p>
+                    <div class="flex items-center text-gray-500 text-sm mb-4">
+                        <i class="far fa-calendar-alt mr-2"></i>
+                        <span>Starts: {{ project.start_date|date:"F j, Y" }}</span>
+                    </div>
+                    <a href="{% url 'project_detail' project.pk %}" class="inline-block text-[#00A859] hover:underline font-semibold transition duration-300">
+                        Learn More &rarr;
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="text-center text-gray-500 text-lg">No upcoming projects have been added yet. Please check back later!</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Completed Projects Section -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-gray-900 text-center mb-12">Completed Projects</h2>
+        {% if completed_projects %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            {% for project in completed_projects %}
+            <div class="relative bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="w-full h-64 object-cover rounded-t-2xl">
+                <div class="absolute top-4 right-4 bg-[#00A859] text-white text-xs font-bold px-3 py-1 rounded-full uppercase">
+                    Completed
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">{{ project.title|title|safe }}</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">{{ project.description|safe }}</p>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <i class="far fa-calendar-alt mr-2"></i>
+                        <span>Completed on: {{ project.start_date|date:"F j, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="text-center text-gray-500 text-lg">No completed projects have been added yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock content %}
