@@ -5,7 +5,7 @@
 {% block content %}
 
 <!-- Donate Hero Section -->
-<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center" 
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center"
          style="background-image: url('{% static 'images/donate_hero.png' %}');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-white max-w-4xl px-4">
@@ -19,7 +19,7 @@
     <div class="container mx-auto px-6 text-center">
         <h2 class="text-4xl font-bold text-gray-900 mb-4">{{ page.options_title }}</h2>
         <p class="text-gray-600 mb-12 max-w-3xl mx-auto">{{ page.options_subtitle }}</p>
-        
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             {% for donation in donations %}
             <div class="donation-option bg-white p-6 rounded-2xl shadow-lg border-2 border-transparent hover:border-[#FF6E19] transition duration-300 transform hover:-translate-y-2 cursor-pointer" data-amount="{{ donation.amount }}">
@@ -33,39 +33,168 @@
         <!-- Custom Donation Form -->
         <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
             <h3 class="text-2xl font-bold text-gray-900 mb-6">{{ page.form_title }}</h3>
-            <form action="#" method="POST" class="space-y-6">
+            <form id="custom-donation-form" class="space-y-6">
                 <div>
                     <label for="amount" class="sr-only">Enter Amount in Naira (N)</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <span class="text-gray-500 font-bold text-xl">N</span>
                         </div>
-                        <input type="number" name="amount" id="amount" placeholder="Enter Amount" required
-                               class="block w-full rounded-md border-gray-300 shadow-sm focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859] p-4 pl-10 text-xl font-semibold">
+                        <input type="number" name="amount" id="amount" placeholder="Enter Amount" required min="100"
+                               class="block w-full rounded-md border-gray-300 shadow-sm focus:outline-none focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859] p-4 pl-10 text-xl font-semibold">
                     </div>
                 </div>
                 <div>
-                    <button type="submit" 
-                            class="w-full bg-[#FF6E19] hover:bg-[#E56300] text-white font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg">
+                    <input type="email" id="email" placeholder="Enter your email" required
+                           class="block w-full rounded-md border-gray-300 shadow-sm focus:outline-none focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859] p-4 text-xl">
+                </div>
+                <div>
+                    <button type="submit" id="donate-btn"
+                             class="w-full bg-[#FF6E19] hover:bg-[#E56300] text-white font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg">
                         <i class="fas fa-hand-holding-heart mr-2"></i> {{ page.button_text }}
                     </button>
                 </div>
+                
+                <!-- Payment options and status message container -->
+                <div id="payment-options-container" class="hidden flex flex-col space-y-4 pt-6 border-t border-gray-200">
+                    <h4 class="text-lg font-semibold text-gray-800">Choose a payment method:</h4>
+                    <button type="button" id="paystack-option" class="w-full bg-white text-gray-800 font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg flex items-center justify-center border-2 border-transparent hover:border-[#00A859]">
+                        <svg class="h-6 w-6 mr-2 text-[#00A859]" fill="currentColor" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M59.9 10.8c0-5.5-4.5-10-10-10h-29c-5.5 0-10 4.5-10 10s4.5 10 10 10h29c5.5 0 10-4.5 10-10zM50.2 2.9c3 0 5.4 2.4 5.4 5.4 0 3-2.4 5.4-5.4 5.4h-29c-3 0-5.4-2.4-5.4-5.4s2.4-5.4 5.4-5.4h29zM11.9 1.9c-2.4 0-4.3 1.9-4.3 4.3 0 2.4 1.9 4.3 4.3 4.3 2.4 0 4.3-1.9 4.3-4.3 0-2.4-1.9-4.3-4.3-4.3zM25.7 13.5c-2.8 0-5.1 2.3-5.1 5.1s2.3 5.1 5.1 5.1c2.8 0 5.1-2.3 5.1-5.1s-2.3-5.1-5.1-5.1zM28.3 13.5c-2.8 0-5.1 2.3-5.1 5.1s2.3 5.1 5.1 5.1c2.8 0 5.1-2.3 5.1-5.1s-2.3-5.1-5.1-5.1z"/>
+                        </svg>
+                        Pay with Paystack
+                    </button>
+                    <button type="button" id="flutterwave-option" class="w-full bg-white text-gray-800 font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg flex items-center justify-center border-2 border-transparent hover:border-[#FF6E19]">
+                        <svg class="h-6 w-6 mr-2 text-[#FF6E19]" fill="currentColor" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M125 0C56 0 0 56 0 125s56 125 125 125 125-56 125-125S194 0 125 0zM172 172.9c-12.7 12.7-27.1 19.1-43.2 19.1s-30.5-6.4-43.2-19.1c-12.7-12.7-19.1-27.1-19.1-43.2 0-16.1 6.4-30.5 19.1-43.2 12.7-12.7 27.1-19.1 43.2-19.1s30.5 6.4 43.2 19.1c12.7 12.7 19.1 27.1 19.1 43.2 0 16.1-6.4 30.5-19.1 43.2zm-47-97.8c-10.7 0-19.6 4.6-26.6 13.8-7 9.1-10.5 21.2-10.5 36.3s3.5 27.2 10.5 36.3c7 9.1 15.9 13.7 26.6 13.7s19.6-4.6 26.6-13.7c7-9.1 10.5-21.2 10.5-36.3s-3.5-27.2-10.5-36.3c-7-9.2-15.9-13.8-26.6-13.8z"/>
+                        </svg>
+                        Pay with Flutterwave
+                    </button>
+                </div>
+                <div id="status-message" class="text-sm font-medium text-center"></div>
             </form>
         </div>
     </div>
 </section>
 
+<!-- Paystack and Flutterwave Donation Logic -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="https://checkout.flutterwave.com/v3.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const donationCards = document.querySelectorAll('.donation-option');
+        const customForm = document.getElementById('custom-donation-form');
         const amountInput = document.getElementById('amount');
+        const emailInput = document.getElementById('email');
+        const paystackOptionBtn = document.getElementById('paystack-option');
+        const flutterwaveOptionBtn = document.getElementById('flutterwave-option');
+        const paymentOptionsContainer = document.getElementById('payment-options-container');
+        const statusMessage = document.getElementById('status-message');
 
+        // Payment gateway test public keys
+        const PAYSTACK_PUBLIC_KEY = 'pk_test_a9632314b6a45f394912a7b93d532cc345b8ee88';
+        const FLUTTERWAVE_PUBLIC_KEY = 'FLWPUBK_TEST-aacbfdf700ca2727f30eb70897d0ca53-X';
+
+        let donationAmount = null;
+        let donorEmail = null;
+
+        // Function to display messages on the page
+        const showMessage = (message, type) => {
+            statusMessage.textContent = message;
+            if (type === 'success') {
+                statusMessage.className = 'mt-4 text-sm font-medium text-green-600';
+            } else if (type === 'error') {
+                statusMessage.className = 'mt-4 text-sm font-medium text-red-600';
+            } else {
+                statusMessage.className = 'mt-4 text-sm font-medium text-gray-600';
+            }
+        };
+
+        // Function to handle the Paystack payment
+        const payWithPaystack = () => {
+            if (!donationAmount || !donorEmail) {
+                showMessage('Please enter amount and email first.', 'error');
+                return;
+            }
+
+            const handler = PaystackPop.setup({
+                key: PAYSTACK_PUBLIC_KEY,
+                email: donorEmail,
+                amount: donationAmount * 100, // Amount in kobo
+                ref: '' + Math.floor((Math.random() * 1000000000) + 1), // generates a unique reference
+                onClose: () => {
+                    showMessage('Payment window closed.', 'info');
+                },
+                callback: (response) => {
+                    if (response.status === 'success') {
+                        showMessage(`Payment successful! Transaction ID: ${response.reference}`, 'success');
+                    } else {
+                        showMessage('Payment failed. Please try again.', 'error');
+                    }
+                }
+            });
+            handler.openIframe();
+        };
+
+        // Function to handle the Flutterwave payment
+        const payWithFlutterwave = () => {
+            if (!donationAmount || !donorEmail) {
+                showMessage('Please enter amount and email first.', 'error');
+                return;
+            }
+
+            window.FlutterwaveCheckout({
+                public_key: FLUTTERWAVE_PUBLIC_KEY,
+                tx_ref: `T-FLW-${Date.now()}`,
+                amount: donationAmount,
+                currency: "NGN",
+                customer: {
+                    email: donorEmail,
+                    name: 'Donor'
+                },
+                customizations: {
+                    title: "Donation",
+                    description: `Donation by ${donorEmail}`,
+                },
+                callback: (data) => {
+                    if (data.status === 'successful') {
+                        showMessage(`Payment successful! Transaction ID: ${data.transaction_id}`, 'success');
+                    } else {
+                        showMessage('Payment failed. Please try again.', 'error');
+                    }
+                },
+                onClose: () => {
+                    showMessage('Payment window closed.', 'info');
+                }
+            });
+        };
+
+        // Event listener for the pre-set donation cards
         donationCards.forEach(card => {
             card.addEventListener('click', () => {
-                const amount = card.dataset.amount;
+                const amount = parseFloat(card.dataset.amount);
                 amountInput.value = amount;
+                showMessage('Amount selected. Now, enter your email and click Donate.', 'info');
             });
         });
+
+        // Event listener for the custom donation form submission
+        customForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            donationAmount = parseFloat(amountInput.value);
+            donorEmail = emailInput.value;
+
+            if (donationAmount && donorEmail) {
+                paymentOptionsContainer.classList.remove('hidden');
+                showMessage('Please choose your preferred payment method below.', 'info');
+            } else {
+                showMessage('Please fill in both the amount and email.', 'error');
+            }
+        });
+
+        // Event listeners for the payment option buttons
+        paystackOptionBtn.addEventListener('click', payWithPaystack);
+        flutterwaveOptionBtn.addEventListener('click', payWithFlutterwave);
     });
 </script>
 
