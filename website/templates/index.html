@@ -18,7 +18,7 @@
                 <img src="{% static 'images/obihero2.png' %}" alt="Obi-Care Hero Image 3" class="w-full h-full object-cover">
             </div>
             <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
-                <img src="{% static 'images/obihero3.png'}" alt="Obi-Care Hero Image 4" class="w-full h-full object-cover">
+                <img src="{% static 'images/obihero3.png' %}" alt="Obi-Care Hero Image 4" class="w-full h-full object-cover">
             </div>
             <div class="carousel-item absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
                 <img src="{% static 'images/obihero4.png' %}" alt="Obi-Care Hero Image 5" class="w-full h-full object-cover">
@@ -29,8 +29,8 @@
     <!-- Overlay and Content -->
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-white max-w-4xl px-4">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">Empowering Communities. <br class="hidden sm:inline">Transforming Lives.</h1>
-        <p class="text-lg md:text-xl mb-8 font-light">The Obi-Care Foundation is committed to making a tangible impact on Nigerian communities through strategic initiatives in health, education, and social empowerment.</p>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">...enriching lives, <br class="hidden sm:inline">supporting development.</h1>
+        <p class="text-lg md:text-xl mb-8 font-light">The Obicare Charity Foundation is committed to making a tangible impact on Nigerian communities through strategic initiatives in social amenities, youth empowerment, public health, and education.</p>
         <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
             <a href="{% url 'projects' %}" class="bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300">Learn More About Our Work</a>
             <a href="{% url 'donate' %}" class="bg-transparent border-2 border-white hover:bg-white hover:text-[#00A859] text-white font-semibold py-3 px-8 rounded-full transition duration-300">Donate Now</a>
@@ -44,82 +44,51 @@
         <h2 class="text-4xl font-bold text-gray-900 mb-2">Our Focus</h2>
         <p class="text-gray-600 mb-12 max-w-2xl mx-auto">Our work is guided by core principles that drive us to create a better future for Nigerian communities.</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <!-- Focus Area 1: Health -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Focus Area 1: Social Amenities and Infrastructure -->
             <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
                 <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
-                    <i class="fas fa-hand-holding-medical text-5xl text-[#00A859]"></i>
+                    <i class="fas fa-building text-5xl text-[#00A859]"></i>
                 </div>
-                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Improve Healthcare Access</h3>
-                <p class="text-sm text-gray-600 leading-relaxed">We provide free medical services, health screenings, and preventative care to rural and underserved populations to improve their well-being.</p>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Enhance Standard of Living</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We aim to improve the standard of living by providing essential social amenities and critical infrastructure to communities in need.</p>
             </div>
 
-            <!-- Focus Area 2: Education -->
-            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
-                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
-                    <i class="fas fa-graduation-cap text-5xl text-[#00A859]"></i>
-                </div>
-                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Promote Quality Education</h3>
-                <p class="text-sm text-gray-600 leading-relaxed">We invest in educational infrastructure and offer scholarships and digital literacy training to empower the next generation for success.</p>
-            </div>
-
-            <!-- Focus Area 3: Empowerment -->
+            <!-- Focus Area 2: Gender Equality and Skill Development -->
             <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
                 <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
                     <i class="fas fa-hands-helping text-5xl text-[#00A859]"></i>
                 </div>
-                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Foster Economic Empowerment</h3>
-                <p class="text-sm text-gray-600 leading-relaxed">We create skill acquisition programs and provide micro-grants to support local entrepreneurs and small businesses, fostering self-reliance.</p>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Promote Youth Empowerment</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We enhance gender equality and promote skill trade development to foster job creation and self-reliance among Nigerian youth.</p>
             </div>
 
-            <!-- New Focus Area: Care for the Less Privileged -->
+            <!-- Focus Area 3: Socio-Political Advancement -->
             <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
                 <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
-                    <i class="fas fa-hand-holding-heart text-5xl text-[#00A859]"></i>
+                    <!-- Fix: Replaced fa-handshake-alt with the correct fa-handshake -->
+                    <i class="fas fa-handshake text-5xl text-[#00A859]"></i>
                 </div>
-                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Support the Less Privileged</h3>
-                <p class="text-sm text-gray-600 leading-relaxed">We provide essential support, including food, clothing, and shelter to widows, orphans, and others who are unable to care for themselves due to hardship.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- "Our Impact" Section - Animated Counters -->
-<section id="impact" class="py-20 bg-[#00A859] text-white">
-    <div class="container mx-auto px-6 text-center">
-        <h2 class="text-4xl font-bold mb-12">Our Impact in Numbers</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-
-            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
-                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
-                    <i class="fas fa-users text-3xl"></i>
-                </div>
-                <h3 id="stat1" class="text-5xl font-extrabold mb-1" data-target="50">0</h3>
-                <p class="text-lg font-medium">Communities Served</p>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Contribute to Societal Advancement</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We contribute human and material resources to support the even socio-economic and political advancement of our society.</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
-                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
-                    <i class="fas fa-handshake text-3xl"></i>
+            <!-- Focus Area 4: Health and Well-being -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
+                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
+                    <i class="fas fa-heartbeat text-5xl text-[#00A859]"></i>
                 </div>
-                <h3 id="stat2" class="text-5xl font-extrabold mb-1" data-target="7500">0</h3>
-                <p class="text-lg font-medium">Health Consultations</p>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Improve Community Health</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We improve the health and well-being of the society by offering free healthcare services and providing vital health education.</p>
             </div>
-
-            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
-                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
-                    <i class="fas fa-graduation-cap text-3xl"></i>
+            
+            <!-- Focus Area 5: Education and Literacy -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 focus-card">
+                <div class="flex items-center justify-center h-20 w-20 mx-auto mb-4">
+                    <i class="fas fa-book-reader text-5xl text-[#00A859]"></i>
                 </div>
-                <h3 id="stat3" class="text-5xl font-extrabold mb-1" data-target="1200">0</h3>
-                <p class="text-lg font-medium">Scholars Supported</p>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-white text-gray-900 shadow-lg flex flex-col items-center justify-center">
-                <div class="flex items-center justify-center h-16 w-16 mx-auto mb-2 text-[#00A859]">
-                    <i class="fas fa-clipboard-list text-3xl"></i>
-                </div>
-                <h3 id="stat4" class="text-5xl font-extrabold mb-1" data-target="20">0</h3>
-                <p class="text-lg font-medium">Projects Completed</p>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Promote Public Education</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We promote education and public literacy by offering scholarships and running literacy programs for the society.</p>
             </div>
         </div>
     </div>
@@ -157,7 +126,7 @@
 </section>
 
 <!-- Updated: Upcoming Projects & Events Section (Limited to 2 Cards) -->
-<section id="upcoming-projects" class="py-20 bg-gray-100">
+<section id="upcoming-projects" class="pb-10 bg-gray-100">
     <div class="container mx-auto px-6 text-center">
         <h2 class="text-4xl font-bold text-gray-900 mb-2">Upcoming Projects & Events</h2>
         <p class="text-gray-600 mb-12 max-w-2xl mx-auto">See how we're building the future, one project at a time.</p>
@@ -197,12 +166,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {% for testimonial in testimonials %}
             <div class="bg-gray-100 p-8 rounded-2xl shadow-lg relative pt-20 flex flex-col justify-center">
-                <img src="{% if testimonial.featured_image %}{{ testimonial.featured_image.url }}{% else %}https://placehold.co/100x100/E5E7EB/6B7280?text={{ testimonial.title|first|upper }}{% endif %}" alt="{{ testimonial.title }}" class="w-24 h-24 rounded-full mx-auto absolute inset-x-0 -top-12 z-10 shadow-lg object-cover border-4 border-white">
+                <img src="{% if testimonial.featured_image %}{{ testimonial.featured_image.url }}{% else %}https://placehold.co/100x100/E5E7EB/6B7280?text={{ testimonial.name|first|upper }}{% endif %}" alt="{{ testimonial.name }}" class="w-24 h-24 rounded-full mx-auto absolute inset-x-0 -top-12 z-10 shadow-lg object-cover border-4 border-white">
                 <blockquote class="text-lg md:text-xl text-gray-700 italic mt-4">
                     {{ testimonial.content|striptags|truncatewords:25|safe }}
                 </blockquote>
-                <p class="mt-4 text-gray-900 font-semibold">- {{ testimonial.title|safe }}</p>
-                <p class="text-sm text-gray-500">Success Story</p>
+                <p class="mt-4 text-gray-900 font-semibold">- {{ testimonial.name|safe }}</p>
+                <p class="text-sm text-gray-500">{{ testimonial.title|safe }} from {{ testimonial.location|safe }}</p>
             </div>
             {% empty %}
             <p class="col-span-full text-center text-gray-500">No testimonials to display. Please add some success stories to see them here!</p>
@@ -217,7 +186,7 @@
 </section>
 
 <!-- "Get Involved" Section - Call to Action -->
-<section id="get-involved" class="py-20 bg-white">
+<section id="get-involved" class="pb-10 bg-white">
     <div class="container mx-auto px-6 text-center">
         <h2 class="text-4xl font-bold text-gray-900 mb-4">Join Our Mission to Create Lasting Change</h2>
         <p class="text-gray-600 mb-12 max-w-3xl mx-auto">Every action, no matter how small, has the power to transform lives. Your support helps us continue our vital work and expand our reach.</p>
@@ -276,37 +245,6 @@
             card.style.animationDelay = `${index * 0.2}s`;
             observer.observe(card);
         });
-
-        // Our Impact Section & Counter Animation
-        const impactSection = document.getElementById('impact');
-        const statCounters = document.querySelectorAll('#impact h3[data-target]');
-        
-        const impactObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Animate the numbers
-                    statCounters.forEach(counter => {
-                        const target = +counter.getAttribute('data-target');
-                        const speed = 200; // The lower the number, the faster the counter
-                        let current = 0;
-                        const updateCount = () => {
-                            const increment = target / speed;
-                            if (current < target) {
-                                current += increment;
-                                counter.innerText = Math.ceil(current);
-                                setTimeout(updateCount, 10);
-                            } else {
-                                counter.innerText = target;
-                            }
-                        };
-                        updateCount();
-                    });
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-        
-        impactObserver.observe(impactSection);
     });
 </script>
 <style>

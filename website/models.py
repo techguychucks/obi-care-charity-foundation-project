@@ -64,6 +64,7 @@ class AboutUsPage(models.Model):
     mission_text = RichTextField(default='The Obi-Care Foundation is dedicated to empowering Nigerian communities by providing essential support in healthcare, education, and social welfare. We strive to create sustainable development and self-reliance, ensuring a brighter future for generations to come.')
     vision_title = models.CharField(max_length=255, default='Our Vision')
     vision_text = RichTextField(default='To be a leading catalyst for positive change, where every individual has the opportunity to thrive, regardless of their circumstances. We envision a Nigeria where communities are resilient, educated, and equipped to overcome challenges.')
+    aims_title = models.CharField(max_length=255, default='Our Aims', help_text="The title for the Aims section.")
     founder_name = models.CharField(max_length=255, default='Dr. Adaobi Nnamdi')
     founder_bio = RichTextField(default='Dr. Adaobi Nnamdi is a physician and philanthropist with a deep-rooted passion for social justice and community development. Born and raised in Anambra State, she witnessed firsthand the challenges faced by underserved communities. This experience ignited a lifelong commitment to improving health outcomes and educational opportunities for all.')
     
@@ -161,4 +162,53 @@ class DonatePage(models.Model):
 class DonationOption(models.Model):
     """A model to store a single donation amount option."""
     page = models.ForeignKey(DonatePage, on_delete=models.CASCADE, related_name='options')
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    description = RichTextField()
+    icon_class = models.CharField(max_length=255, help_text="e.g., fas fa-hand-holding-usd")
+
+    def __str__(self):
+        return f"N{self.amount}"
+
+# New model for Aims
+class Aim(models.Model):
+    """
+    Model for individual aims of the foundation.
+    """
+    ICON_CHOICES = [
+        ('social_amenities', 'Infrastructure / Living Standards'),
+        ('gender_equality', 'Gender Equality'),
+        ('socio_political', 'Socio-Political Advancement'),
+        ('healthcare', 'Healthcare'),
+        ('education', 'Education'),
+    ]
+
+    about_page = models.ForeignKey(AboutUsPage, related_name='aims', on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    icon = models.CharField(max_length=50, choices=ICON_CHOICES, default='social_amenities')
     
+    def __str__(self):
+        return self.title
+
+# New model to store volunteer application form data
+class Volunteer(models.Model):
+    """
+    A model to store volunteer sign-up information.
+    """
+    first_name = models.CharField(max_length=100)
+    last_name = models.CharField(max_length=100)
+    email = models.EmailField(unique=True)  # Email addresses should be unique
+    phone_number = models.CharField(max_length=20, blank=True, null=True)
+    skills = models.TextField(blank=True, null=True, max_length=250)
+    joined_date = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        """
+        Returns a string representation of the model instance.
+        """
+        return f'{self.first_name} {self.last_name}'
+
+    class Meta:
+        verbose_name = "Volunteer"
+        verbose_name_plural = "Volunteers"
+        ordering = ['-joined_date']

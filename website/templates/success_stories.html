@@ -20,11 +20,21 @@
         {% if stories %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {% for story in stories %}
-            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
-                <img src="{{ story.featured_image.url }}" alt="{{ story.title }}" class="w-full h-64 object-cover rounded-t-2xl">
+            <!-- Added data attributes and cursor-pointer to enable modal functionality -->
+            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 cursor-pointer" 
+                 data-story-name="{{ story.name|safe }}" 
+                 data-story-location="{{ story.location|safe }}"
+                 data-story-image-url="{{ story.featured_image.url }}"
+                 data-story-content="{{ story.content|safe }}">
+                <img src="{{ story.featured_image.url }}" alt="{{ story.name }}" class="w-full h-64 object-cover rounded-t-2xl">
                 <div class="p-6">
-                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">{{ story.title|safe }}</h3>
-                    <p class="text-gray-600 leading-relaxed">{{ story.content|safe }}</p>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">{{ story.name|safe }}</h3>
+                    <div class="flex items-center text-gray-500 text-sm mb-4">
+                        <i class="fas fa-map-marker-alt mr-2"></i>
+                        <span>{{ story.location|safe }}</span>
+                    </div>
+                    <!-- Truncated text for the card view -->
+                    <p class="text-gray-600 leading-relaxed">{{ story.content|striptags|truncatewords:40|safe }}</p>
                 </div>
             </div>
             {% endfor %}
@@ -34,5 +44,87 @@
         {% endif %}
     </div>
 </section>
+
+<!-- Full-screen modal to display the entire success story -->
+<div id="story-modal" class="fixed inset-0 z-50 overflow-y-auto bg-gray-900 bg-opacity-75 hidden flex items-center justify-center p-4">
+    <div class="relative bg-white rounded-xl shadow-lg max-w-3xl w-full mx-auto p-6 overflow-hidden transform transition-all duration-300 sm:p-8 md:p-10">
+        <!-- Close button for the modal -->
+        <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none transition-transform duration-200 transform hover:rotate-90">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <!-- Modal content container -->
+        <div id="modal-content" class="flex flex-col md:flex-row md:space-x-8">
+            <div class="w-full md:w-1/2 flex-shrink-0 mb-6 md:mb-0">
+                <!-- Image for the full story -->
+                <img id="modal-image" src="" alt="" class="w-full rounded-lg object-cover h-64 md:h-full">
+            </div>
+            <div class="w-full md:w-1/2">
+                <!-- Story location -->
+                <div class="flex items-center text-gray-500 text-sm mb-2">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    <span id="modal-location"></span>
+                </div>
+                <!-- Story title -->
+                <h3 id="modal-title" class="text-3xl font-bold text-gray-900 mb-4"></h3>
+                <!-- Full story content -->
+                <div id="modal-story" class="text-gray-700 leading-relaxed space-y-4"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('story-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const storyCards = document.querySelectorAll('.cursor-pointer'); // Select all cards with the new class
+
+        const modalTitle = document.getElementById('modal-title');
+        const modalLocation = document.getElementById('modal-location');
+        const modalImage = document.getElementById('modal-image');
+        const modalStory = document.getElementById('modal-story');
+
+        // Function to open the modal and populate with data
+        const openModal = (story) => {
+            modalTitle.textContent = story.name;
+            modalLocation.textContent = story.location;
+            modalImage.src = story.image;
+            modalImage.alt = story.name;
+            // Use innerHTML to render the full story content, including any HTML tags
+            modalStory.innerHTML = story.content; 
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // Prevents background scrolling
+        };
+
+        // Function to close the modal
+        const closeModal = () => {
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        // Add a click event listener to each story card
+        storyCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const storyData = {
+                    name: card.getAttribute('data-story-name'),
+                    location: card.getAttribute('data-story-location'),
+                    image: card.getAttribute('data-story-image-url'),
+                    content: card.getAttribute('data-story-content'),
+                };
+                openModal(storyData);
+            });
+        });
+
+        // Add event listeners to close the modal
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) { // Close modal if user clicks on the backdrop
+                closeModal();
+            }
+        });
+    });
+</script>
 
 {% endblock content %}

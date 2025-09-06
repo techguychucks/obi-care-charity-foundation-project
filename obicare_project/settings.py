@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.humanize',
     'website',
     'ckeditor',
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [
@@ -123,6 +124,19 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+
+# --- Email configuration for custom domain (e.g., info@obicare.com) ---
+# You must get these details from your email service provider.
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.your-email-provider.com'  # Replace with your email host's server
+EMAIL_PORT = 587  # Standard port for TLS
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'info@obicare.com'
+EMAIL_HOST_PASSWORD = 'YOUR_EMAIL_PASSWORD'  # Replace with your password for this email account
+DEFAULT_FROM_EMAIL = 'info@obicare.com'
+
+# The email address that will receive the volunteer notifications.
+NOTIFICATION_EMAIL = 'info@obicare.com' 
 
 # Media files (User-uploaded content)
 MEDIA_URL = '/media/'

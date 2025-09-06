@@ -1,4 +1,5 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
 from .models import (
     Project,
     SuccessStory,
@@ -11,7 +12,13 @@ from .models import (
     VolunteerPage,
     VolunteerOpportunity,
     GalleryItem,
+    Aim,
+    Volunteer,
 )
+from .forms import VolunteerForm
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
+from django.conf import settings
 
 def home(request):
     """
@@ -44,8 +51,12 @@ def about(request):
     except AboutUsPage.DoesNotExist:
         page = AboutUsPage.objects.create()
 
+    # Get all Aim objects associated with the AboutUsPage
+    aims = Aim.objects.filter(about_page=page)
+
     context = {
         'page': page,
+        'aims': aims, # Add the aims to the context
     }
     return render(request, 'about.html', context)
 
@@ -136,18 +147,41 @@ def donate(request):
 
 def volunteer(request):
     """
-    Renders the volunteer page, fetching content from the database.
-    If no VolunteerPage object exists, it creates one with default content.
+    Renders the volunteer page and handles form submissions.
+    Saves new volunteer applications to the database and sends an email notification.
     """
-    try:
-        page = VolunteerPage.objects.get(pk=1)
-    except VolunteerPage.DoesNotExist:
-        page = VolunteerPage.objects.create()
+    page = VolunteerPage.objects.get(pk=1)
+    form = VolunteerForm(request.POST or None)
 
-    volunteer_options = VolunteerOpportunity.objects.all()
+    if request.method == 'POST':
+        if form.is_valid():
+            volunteer_instance = form.save()
+            messages.success(request, 'Thank you! Your volunteer application has been submitted successfully.')
+            
+            # --- EMAIL NOTIFICATION LOGIC ---
+            subject = 'New Volunteer Application Received'
+            
+            # Use a template to render the email body
+            message = render_to_string('volunteer_notification_email.txt', {
+                'volunteer': volunteer_instance,
+            })
+            
+            sender_email = settings.DEFAULT_FROM_EMAIL
+            recipient_list = [settings.NOTIFICATION_EMAIL]
+            
+            try:
+                send_mail(subject, message, sender_email, recipient_list, fail_silently=False)
+            except Exception as e:
+                # Log the error but don't stop the user from submitting the form
+                print(f"Error sending email: {e}")
+
+            return redirect('volunteer')
+        else:
+            messages.error(request, 'Please correct the errors below.')
     
     context = {
         'page': page,
-        'volunteer_options': volunteer_options,
+        'volunteer_options': VolunteerOpportunity.objects.all(), # Simplified the variable assignment
+        'form': form,
     }
     return render(request, 'volunteer.html', context)

@@ -13,6 +13,8 @@ from .models import (
     VolunteerPage,
     VolunteerOpportunity,
     GalleryItem,
+    Aim, 
+    Volunteer,  # New import for the Volunteer model
 )
 
 # Inline models for managing related objects on the same page
@@ -28,6 +30,11 @@ class DonationOptionInline(admin.StackedInline):
 class VolunteerOpportunityInline(admin.StackedInline):
     model = VolunteerOpportunity
     extra = 1 # Number of extra forms to display
+
+# New inline class for managing Aims on the AboutUsPage
+class AimInline(admin.StackedInline):
+    model = Aim
+    extra = 1
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
@@ -59,8 +66,11 @@ class AboutUsPageAdmin(admin.ModelAdmin):
         'foundation_about_text',
         'mission_title', 'mission_text',
         'vision_title', 'vision_text',
+        'aims_title', # We still need the title for the section
         'founder_name', 'founder_bio',
     )
+    # The new AimInline is added here
+    inlines = [AimInline]
     # This prevents users from adding new About Us pages, as there should only be one.
     def has_add_permission(self, request):
         return not AboutUsPage.objects.exists()
@@ -98,4 +108,16 @@ class VolunteerPageAdmin(admin.ModelAdmin):
         'form_title', 'button_text',
     )
     inlines = [VolunteerOpportunityInline]
-    # This prevents users from adding
+    # This prevents users from adding new Volunteer Pages, as there should only be one.
+    def has_add_permission(self, request):
+        return not VolunteerPage.objects.exists()
+
+@admin.register(Volunteer)
+class VolunteerAdmin(admin.ModelAdmin):
+    """
+    Admin configuration for the Volunteer model.
+    """
+    list_display = ('first_name', 'last_name', 'email', 'phone_number', 'joined_date')
+    search_fields = ('first_name', 'last_name', 'email')
+    list_filter = ('joined_date',)
+    readonly_fields = ('joined_date',)
