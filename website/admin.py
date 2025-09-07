@@ -167,10 +167,16 @@ class DonationAdmin(admin.ModelAdmin):
     Admin configuration for the Donation model.
     Read-only view to prevent accidental edits and includes CSV export.
     """
-    list_display = ('name', 'amount', 'status', 'gateway', 'is_anonymous', 'created_at')
+    list_display = ('get_name', 'amount', 'status', 'gateway', 'is_anonymous', 'created_at')
     list_filter = ('status', 'is_anonymous')
     search_fields = ('name', 'email', 'transaction_id')
     readonly_fields = [field.name for field in Donation._meta.get_fields()]
+    
+    def get_name(self, obj):
+        if obj.is_anonymous:
+            return "Anonymous"
+        return obj.name
+    get_name.short_description = 'Name'
 
     def export_as_csv(self, request, queryset):
         """A simple CSV export action for donations."""

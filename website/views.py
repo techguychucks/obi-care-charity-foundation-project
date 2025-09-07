@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 from django.conf import settings
+from django.urls import reverse
 from .models import (
     Project,
     SuccessStory,
@@ -18,7 +19,7 @@ from .models import (
     GalleryItem,
     Aim,
     Volunteer,
-    Donation,  # We need to import the Donation model
+    Donation,
 )
 from .forms import VolunteerForm
 from django.core.mail import send_mail
@@ -150,6 +151,14 @@ def donate(request):
     }
     return render(request, 'donate.html', context)
 
+# NEW: View to render the thank you page
+def thankyou(request):
+    """
+    Renders the thank you page after a successful donation.
+    """
+    return render(request, 'thankyou.html')
+
+
 @csrf_exempt
 def create_donation(request):
     """
@@ -194,6 +203,8 @@ def update_donation_status(request):
     """
     API endpoint to update the status of a donation after a successful payment.
     This view is called asynchronously from the front end.
+    
+    MODIFIED: Now includes the URL for the success page in the response.
     """
     if request.method == 'POST':
         try:
@@ -210,8 +221,12 @@ def update_donation_status(request):
             donation.gateway = gateway
             donation.status = 'successful'
             donation.save()
+            
+            # Use reverse() to get the URL for the thankyou page
+            thankyou_url = reverse('thankyou')
 
-            return JsonResponse({'success': True})
+            # Return the success URL in the JSON response
+            return JsonResponse({'success': True, 'redirect_url': thankyou_url})
 
         except json.JSONDecodeError:
             return JsonResponse({'success': False, 'error': 'Invalid JSON'}, status=400)

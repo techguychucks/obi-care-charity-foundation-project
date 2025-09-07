@@ -154,8 +154,14 @@
                     }),
                 });
 
-                if (response.ok) {
-                    showMessage('Your donation has been successfully recorded. Thank you for your generosity!', 'success');
+                const data = await response.json(); // Parse the JSON response
+
+                if (response.ok && data.success) {
+                    showMessage('Your donation was successful. Thank you!', 'success');
+                    // CRITICAL FIX: Redirect to the thank you page
+                    if (data.redirect_url) {
+                        window.location.href = data.redirect_url;
+                    }
                 } else {
                     showMessage('Payment was successful, but there was an error updating our records. Please contact us with your transaction ID.', 'error');
                 }
@@ -268,7 +274,7 @@
                     return;
                 }
             } else {
-                if (!donationAmount || !donorEmail || !donorName) {
+                if (!donationAmount || !donorEmail || !nameInput.value) { // Use nameInput.value here
                     showMessage('Please fill in all required fields.', 'error');
                     return;
                 }

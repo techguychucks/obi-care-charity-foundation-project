@@ -11,6 +11,7 @@ urlpatterns = [
     path('news/<int:pk>/', views.news_detail, name='news_detail'),
     path('contact/', views.contact, name='contact'),
     path('donate/', views.donate, name='donate'),
+    path('donate/thankyou/', views.thankyou, name='thankyou'), # New URL pattern for the thank you page
     path('volunteer/', views.volunteer, name='volunteer'),
     path('api/donations/create/', views.create_donation, name='create_donation'),
     path('api/donations/update_status/', views.update_donation_status, name='update_donation_status'),
