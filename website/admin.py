@@ -1,4 +1,6 @@
+import csv
 from django.contrib import admin
+from django.http import HttpResponse
 from .models import (
     Project,
     SuccessStory,
@@ -13,111 +15,183 @@ from .models import (
     VolunteerPage,
     VolunteerOpportunity,
     GalleryItem,
-    Aim, 
-    Volunteer,  # New import for the Volunteer model
+    Aim,
+    Volunteer,
+    Donation,
 )
 
-# Inline models for managing related objects on the same page
-class GalleryItemInline(admin.StackedInline):
+# --- INLINE ADMIN CLASSES ---
+
+class GalleryItemInline(admin.TabularInline):
+    """Inline for GalleryItem to be managed from the NewsEvent admin page."""
     model = GalleryItem
     extra = 1
-    fields = ('image', 'video_file', 'video_url', 'caption')
 
-class DonationOptionInline(admin.StackedInline):
+class DonationOptionInline(admin.TabularInline):
+    """Inline for DonationOption to be managed from the DonatePage admin page."""
     model = DonationOption
-    extra = 1 # Number of extra forms to display
+    extra = 1
 
-class VolunteerOpportunityInline(admin.StackedInline):
+class VolunteerOpportunityInline(admin.TabularInline):
+    """Inline for VolunteerOpportunity to be managed from the VolunteerPage admin page."""
     model = VolunteerOpportunity
-    extra = 1 # Number of extra forms to display
+    extra = 1
 
-# New inline class for managing Aims on the AboutUsPage
-class AimInline(admin.StackedInline):
+class AimInline(admin.TabularInline):
+    """Inline for Aim to be managed from the AboutUsPage admin page."""
     model = Aim
     extra = 1
 
+# --- MAIN ADMIN CLASSES ---
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
+    """Admin configuration for the Project model."""
     list_display = ('title', 'location', 'start_date', 'is_completed')
     list_filter = ('is_completed', 'start_date')
     search_fields = ('title', 'location')
+    date_hierarchy = 'start_date'
 
 @admin.register(SuccessStory)
 class SuccessStoryAdmin(admin.ModelAdmin):
-    # Updated list_display to show name and location
+    """Admin configuration for the SuccessStory model."""
     list_display = ('name', 'location', 'title', 'published_date')
     list_filter = ('published_date',)
-    # Updated search_fields to include name and location
     search_fields = ('name', 'location', 'title')
+    date_hierarchy = 'published_date'
 
 @admin.register(NewsEvent)
 class NewsEventAdmin(admin.ModelAdmin):
+    """Admin configuration for the NewsEvent model with inline GalleryItems."""
     list_display = ('title', 'published_date')
     list_filter = ('published_date',)
     search_fields = ('title',)
-    fields = ('title', 'content', 'published_date', 'featured_image', 'excerpt')
     inlines = [GalleryItemInline]
+    date_hierarchy = 'published_date'
 
 @admin.register(AboutUsPage)
 class AboutUsPageAdmin(admin.ModelAdmin):
+    """Admin configuration for the AboutUsPage model with inline Aims."""
     list_display = ('hero_title', 'mission_title', 'vision_title')
-    fields = (
-        'hero_title', 'hero_subtitle',
-        'foundation_about_text',
-        'mission_title', 'mission_text',
-        'vision_title', 'vision_text',
-        'aims_title', # We still need the title for the section
-        'founder_name', 'founder_bio',
-    )
-    # The new AimInline is added here
     inlines = [AimInline]
-    # This prevents users from adding new About Us pages, as there should only be one.
+    
     def has_add_permission(self, request):
+        """Prevents adding more than one AboutUsPage object."""
         return not AboutUsPage.objects.exists()
 
 @admin.register(ContactUsPage)
 class ContactUsPageAdmin(admin.ModelAdmin):
-    list_display = ('hero_title', 'contact_title')
-    fields = (
-        'hero_title', 'hero_subtitle',
-        'contact_title', 'address', 'email', 'phone'
-    )
-    # This prevents users from adding new Contact Us pages, as there should only be one.
+    """Admin configuration for the ContactUsPage model."""
+    list_display = ('hero_title', 'contact_title', 'email', 'phone')
+    
     def has_add_permission(self, request):
+        """Prevents adding more than one ContactUsPage object."""
         return not ContactUsPage.objects.exists()
+
+@admin.register(SuccessStoriesPage)
+class SuccessStoriesPageAdmin(admin.ModelAdmin):
+    """Admin configuration for the SuccessStoriesPage model."""
+    list_display = ('hero_title', 'hero_subtitle')
+    
+    def has_add_permission(self, request):
+        """Prevents adding more than one SuccessStoriesPage object."""
+        return not SuccessStoriesPage.objects.exists()
+
+@admin.register(CoreValue)
+class CoreValueAdmin(admin.ModelAdmin):
+    """Admin configuration for the CoreValue model."""
+    list_display = ('title', 'icon_class')
+    search_fields = ('title',)
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    """Admin configuration for the TeamMember model."""
+    list_display = ('name', 'role')
+    search_fields = ('name', 'role')
 
 @admin.register(DonatePage)
 class DonatePageAdmin(admin.ModelAdmin):
+    """Admin configuration for the DonatePage model with inline DonationOptions."""
     list_display = ('hero_title', 'options_title')
-    fields = (
-        'hero_title', 'hero_subtitle',
-        'options_title', 'options_subtitle',
-        'form_title', 'button_text',
-    )
     inlines = [DonationOptionInline]
-    # This prevents users from adding new Donate Pages, as there should only be one.
+    
     def has_add_permission(self, request):
+        """Prevents adding more than one DonatePage object."""
         return not DonatePage.objects.exists()
+
+@admin.register(DonationOption)
+class DonationOptionAdmin(admin.ModelAdmin):
+    """Admin configuration for the DonationOption model."""
+    list_display = ('amount', 'description')
+    list_editable = ('description',)
 
 @admin.register(VolunteerPage)
 class VolunteerPageAdmin(admin.ModelAdmin):
+    """Admin configuration for the VolunteerPage model with inline VolunteerOpportunities."""
     list_display = ('hero_title', 'opportunities_title')
-    fields = (
-        'hero_title', 'hero_subtitle',
-        'opportunities_title', 'opportunities_subtitle',
-        'form_title', 'button_text',
-    )
     inlines = [VolunteerOpportunityInline]
-    # This prevents users from adding new Volunteer Pages, as there should only be one.
+    
     def has_add_permission(self, request):
+        """Prevents adding more than one VolunteerPage object."""
         return not VolunteerPage.objects.exists()
+
+@admin.register(VolunteerOpportunity)
+class VolunteerOpportunityAdmin(admin.ModelAdmin):
+    """Admin configuration for the VolunteerOpportunity model."""
+    list_display = ('title', 'icon_class')
+    search_fields = ('title',)
 
 @admin.register(Volunteer)
 class VolunteerAdmin(admin.ModelAdmin):
     """
     Admin configuration for the Volunteer model.
+    Read-only view to prevent accidental edits of submitted applications.
     """
     list_display = ('first_name', 'last_name', 'email', 'phone_number', 'joined_date')
     search_fields = ('first_name', 'last_name', 'email')
     list_filter = ('joined_date',)
-    readonly_fields = ('joined_date',)
+    readonly_fields = [field.name for field in Volunteer._meta.get_fields()]
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+    
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+@admin.register(Donation)
+class DonationAdmin(admin.ModelAdmin):
+    """
+    Admin configuration for the Donation model.
+    Read-only view to prevent accidental edits and includes CSV export.
+    """
+    list_display = ('name', 'amount', 'status', 'gateway', 'is_anonymous', 'created_at')
+    list_filter = ('status', 'is_anonymous')
+    search_fields = ('name', 'email', 'transaction_id')
+    readonly_fields = [field.name for field in Donation._meta.get_fields()]
+
+    def export_as_csv(self, request, queryset):
+        """A simple CSV export action for donations."""
+        meta = self.model._meta
+        field_names = [field.name for field in meta.fields]
+        response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = 'attachment; filename=donations.csv'
+        writer = csv.writer(response)
+
+        writer.writerow(field_names)
+        for obj in queryset:
+            row = writer.writerow([getattr(obj, field) for field in field_names])
+        return response
+    
+    actions = ["export_as_csv"]
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+    
+    def has_delete_permission(self, request, obj=None):
+        return False

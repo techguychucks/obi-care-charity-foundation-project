@@ -1,45 +1,79 @@
 import datetime
 from django.db import models
 from django.utils import timezone
+from django.utils.text import slugify
 from ckeditor.fields import RichTextField
 
+# Abstract base class for pages
+class Page(models.Model):
+    hero_title = models.CharField(max_length=200, default='Welcome',
+                                  help_text='Main heading for the page hero section.')
+    hero_subtitle = models.CharField(max_length=200, default='Empowering the future, one step at a time.',
+                                     help_text='Subheading for the page hero section.')
+    last_updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+        
+    def __str__(self):
+        return self.hero_title
+
+# Content models
 class Project(models.Model):
     """A model to store project information."""
     title = models.CharField(max_length=255)
+    slug = models.SlugField(blank=True)
     location = models.CharField(max_length=255)
     start_date = models.DateField(default=timezone.now)
     is_completed = models.BooleanField(default=False)
     description = RichTextField()
     featured_image = models.ImageField(upload_to='project_images/', null=True, blank=True)
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.title
 
+    class Meta:
+        verbose_name_plural = 'Projects'
+
 class SuccessStory(models.Model):
     """A model to store individual success stories."""
-    # New fields for name and location
     name = models.CharField(max_length=255, default='Beneficiary Name')
     location = models.CharField(max_length=255, default='Location')
-    # The title field is now the beneficiary type
     title = models.CharField(max_length=255)
     content = RichTextField()
     published_date = models.DateField(default=timezone.now)
-    # The featured_image field is now optional to prevent save errors
     featured_image = models.ImageField(upload_to='success_stories/', null=True, blank=True)
 
     def __str__(self):
         return f"{self.name} - {self.title}"
 
+    class Meta:
+        verbose_name_plural = 'Success Stories'
+
 class NewsEvent(models.Model):
     """A model to store news and events."""
     title = models.CharField(max_length=255)
+    slug = models.SlugField(blank=True)
     content = RichTextField()
     published_date = models.DateField(default=timezone.now)
     featured_image = models.ImageField(upload_to='news_images/', null=True, blank=True)
     excerpt = RichTextField(blank=True, help_text="A short summary for the news card.")
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.title
+
+    class Meta:
+        verbose_name_plural = 'News & Events'
 
 class GalleryItem(models.Model):
     """A model to store images and videos for a news event gallery."""
@@ -55,6 +89,7 @@ class GalleryItem(models.Model):
     class Meta:
         verbose_name_plural = "Gallery Items"
 
+# Page content models
 class AboutUsPage(models.Model):
     """A model to store all content for the About Us page."""
     hero_title = models.CharField(max_length=255, default='About Us')
@@ -103,11 +138,13 @@ class CoreValue(models.Model):
     """A model to store a single core value."""
     title = models.CharField(max_length=255)
     description = RichTextField()
-    # Assuming Font Awesome classes for icons
     icon_class = models.CharField(max_length=255, help_text="e.g., fas fa-heart")
 
     def __str__(self):
         return self.title
+
+    class Meta:
+        verbose_name_plural = 'Core Values'
 
 class TeamMember(models.Model):
     """A model to store a single team member."""
@@ -118,6 +155,9 @@ class TeamMember(models.Model):
 
     def __str__(self):
         return self.name
+    
+    class Meta:
+        verbose_name_plural = 'Team Members'
 
 class VolunteerPage(models.Model):
     """A model to store content for the Volunteer page."""
@@ -144,6 +184,9 @@ class VolunteerOpportunity(models.Model):
     def __str__(self):
         return self.title
 
+    class Meta:
+        verbose_name_plural = 'Volunteer Opportunities'
+
 class DonatePage(models.Model):
     """A model to store all content for the Donate page."""
     hero_title = models.CharField(max_length=255, default='Make a Donation')
@@ -169,11 +212,12 @@ class DonationOption(models.Model):
     def __str__(self):
         return f"N{self.amount}"
 
+    class Meta:
+        verbose_name_plural = 'Donation Options'
+
 # New model for Aims
 class Aim(models.Model):
-    """
-    Model for individual aims of the foundation.
-    """
+    """Model for individual aims of the foundation."""
     ICON_CHOICES = [
         ('social_amenities', 'Infrastructure / Living Standards'),
         ('gender_equality', 'Gender Equality'),
@@ -190,25 +234,45 @@ class Aim(models.Model):
     def __str__(self):
         return self.title
 
+    class Meta:
+        verbose_name_plural = 'Aims'
+
 # New model to store volunteer application form data
 class Volunteer(models.Model):
-    """
-    A model to store volunteer sign-up information.
-    """
+    """A model to store volunteer sign-up information."""
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)  # Email addresses should be unique
+    email = models.EmailField(unique=True)
     phone_number = models.CharField(max_length=20, blank=True, null=True)
     skills = models.TextField(blank=True, null=True, max_length=250)
     joined_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        """
-        Returns a string representation of the model instance.
-        """
         return f'{self.first_name} {self.last_name}'
 
     class Meta:
         verbose_name = "Volunteer"
         verbose_name_plural = "Volunteers"
         ordering = ['-joined_date']
+
+# New model to store donation information
+class Donation(models.Model):
+    """A model to store donation information."""
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    transaction_id = models.CharField(max_length=255, blank=True, null=True)
+    gateway = models.CharField(max_length=50, blank=True, null=True)
+    is_anonymous = models.BooleanField(default=False)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    email = models.EmailField(blank=True, null=True)
+    phone = models.CharField(max_length=20, blank=True, null=True)
+    status = models.CharField(max_length=20, default='pending')
+    created_at = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        if self.is_anonymous:
+            return f'Anonymous Donation of N{self.amount}'
+        return f'Donation of N{self.amount} by {self.name or "Anonymous"}'
+    
+    class Meta:
+        verbose_name_plural = 'Donations'
+        ordering = ['-created_at']

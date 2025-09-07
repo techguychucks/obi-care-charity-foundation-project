@@ -1,5 +1,9 @@
+import json
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+from django.conf import settings
 from .models import (
     Project,
     SuccessStory,
@@ -14,11 +18,12 @@ from .models import (
     GalleryItem,
     Aim,
     Volunteer,
+    Donation,  # We need to import the Donation model
 )
 from .forms import VolunteerForm
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
-from django.conf import settings
+
 
 def home(request):
     """
@@ -26,11 +31,11 @@ def home(request):
     a limited number of upcoming projects, and a limited number of success stories.
     """
     news_articles = NewsEvent.objects.all().order_by('-published_date')[:3]
-    
+
     # CORRECTED: The Project model does not have a 'published_date' field.
     # We now sort by 'start_date' and 'id' instead.
     upcoming_projects = Project.objects.filter(is_completed=False).order_by('start_date', 'id')[:2]
-    
+
     # This query is correct because the SuccessStory model has 'published_date'
     testimonials = SuccessStory.objects.all().order_by('-published_date')[:3]
 
@@ -144,6 +149,74 @@ def donate(request):
         'donations': donations,
     }
     return render(request, 'donate.html', context)
+
+@csrf_exempt
+def create_donation(request):
+    """
+    API endpoint to create a new donation record.
+    This view is called asynchronously from the front end.
+    """
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            amount = data.get('amount')
+            is_anonymous = data.get('is_anonymous')
+
+            if is_anonymous:
+                donation = Donation.objects.create(
+                    amount=amount,
+                    is_anonymous=True
+                )
+            else:
+                name = data.get('name')
+                email = data.get('email')
+                phone = data.get('phone')
+
+                if not all([amount, name, email]):
+                    return JsonResponse({'success': False, 'error': 'Missing required fields for a public donation'}, status=400)
+
+                donation = Donation.objects.create(
+                    amount=amount,
+                    is_anonymous=False,
+                    name=name,
+                    email=email,
+                    phone=phone,
+                )
+            return JsonResponse({'success': True, 'donation_id': donation.id})
+
+        except json.JSONDecodeError:
+            return JsonResponse({'success': False, 'error': 'Invalid JSON'}, status=400)
+    return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
+
+
+@csrf_exempt
+def update_donation_status(request):
+    """
+    API endpoint to update the status of a donation after a successful payment.
+    This view is called asynchronously from the front end.
+    """
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            donation_id = data.get('id')
+            transaction_id = data.get('transaction_id')
+            gateway = data.get('gateway')
+
+            if not all([donation_id, transaction_id, gateway]):
+                return JsonResponse({'success': False, 'error': 'Missing required fields'}, status=400)
+
+            donation = get_object_or_404(Donation, id=donation_id)
+            donation.transaction_id = transaction_id
+            donation.gateway = gateway
+            donation.status = 'successful'
+            donation.save()
+
+            return JsonResponse({'success': True})
+
+        except json.JSONDecodeError:
+            return JsonResponse({'success': False, 'error': 'Invalid JSON'}, status=400)
+    return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
+
 
 def volunteer(request):
     """

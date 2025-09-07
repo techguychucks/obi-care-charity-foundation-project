@@ -12,4 +12,6 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('donate/', views.donate, name='donate'),
     path('volunteer/', views.volunteer, name='volunteer'),
+    path('api/donations/create/', views.create_donation, name='create_donation'),
+    path('api/donations/update_status/', views.update_donation_status, name='update_donation_status'),
 ]
