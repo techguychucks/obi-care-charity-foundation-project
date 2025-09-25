@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-t^juxksoc%f_3^z@!_lbok7svq8&f-lz)lj^xllm+#_zlhf-jg
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['techguychucks.pythonanywhere.com']
 
 
 # Application definition
@@ -124,23 +124,12 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+STATIC_ROOT = os.path.join(os.path.dirname(BASE_DIR), 'staticfiles')
 
-# --- Email configuration for custom domain (e.g., info@obicare.com) ---
-# You must get these details from your email service provider.
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.your-email-provider.com'  # Replace with your email host's server
-EMAIL_PORT = 587  # Standard port for TLS
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'info@obicare.com'
-EMAIL_HOST_PASSWORD = 'YOUR_EMAIL_PASSWORD'  # Replace with your password for this email account
-DEFAULT_FROM_EMAIL = 'info@obicare.com'
-
-# The email address that will receive the volunteer notifications.
-NOTIFICATION_EMAIL = 'info@obicare.com' 
 
 # Media files (User-uploaded content)
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = os.path.join(os.path.dirname(BASE_DIR), 'media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
