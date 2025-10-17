@@ -115,7 +115,7 @@ class ContactUsPage(models.Model):
     hero_subtitle = models.CharField(max_length=255, default="We'd love to hear from you. Reach out with your questions or to learn how you can get involved.")
     contact_title = models.CharField(max_length=255, default='Contact Information')
     address = models.CharField(max_length=255, default='123 Charity Drive, Ikeja, Lagos, Nigeria')
-    email = models.EmailField(default='contact@obicares.org')
+    email = models.EmailField(default='info@obicare.org')
     phone = models.CharField(max_length=20, default='+234 800 123 4567')
     class Meta:
         verbose_name_plural = 'Contact Us Pages'

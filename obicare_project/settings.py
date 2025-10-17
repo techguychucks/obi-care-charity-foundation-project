@@ -24,8 +24,12 @@ SECRET_KEY = 'django-insecure-t^juxksoc%f_3^z@!_lbok7svq8&f-lz)lj^xllm+#_zlhf-jg
 # Setting DEBUG to False is mandatory for security on a live server.
 DEBUG = False
 
-# Ensure your PythonAnywhere hostname is listed here
-ALLOWED_HOSTS = ['obicare.pythonanywhere.com']
+# Ensure your PythonAnywhere hostname and new custom domains are listed here
+ALLOWED_HOSTS = [
+    'obicare.pythonanywhere.com',
+    'www.obicare.org', 
+    'obicare.org',  
+]
 
 
 # Application definition
