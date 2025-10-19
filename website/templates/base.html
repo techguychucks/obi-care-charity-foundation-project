@@ -43,7 +43,7 @@
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
-    
+
     <header class="bg-white shadow-md sticky top-0 z-50">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-4">
@@ -54,7 +54,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="hidden md:flex items-center space-x-12">
                 <a href="{% url 'home' %}" class="text-gray-600 nav-link text-lg {% if request.resolver_match.view_name == 'home' %}current-page-link{% endif %}">Home</a>
                 <a href="{% url 'about' %}" class="text-gray-600 nav-link text-lg {% if request.resolver_match.view_name == 'about' %}current-page-link{% endif %}">About Us</a>
@@ -102,7 +102,7 @@
                 </a>
                 <p class="text-sm leading-relaxed">Committed to empowering communities and creating sustainable development in Nigeria.</p>
             </div>
-            
+
             <div>
                 <h3 class="font-bold text-white text-lg mb-4">Quick Links</h3>
                 <ul class="space-y-2">
@@ -112,13 +112,17 @@
                     <li><a href="{% url 'contact' %}" class="text-sm hover:text-green-500 transition duration-300">Contact Us</a></li>
                 </ul>
             </div>
-            
+
             <div>
                 <h3 class="font-bold text-white text-lg mb-4">Contact Info</h3>
                 <ul class="space-y-2 text-sm">
                     <li class="flex items-center">
                         <i class="fas fa-map-marker-alt text-[#00A859] mr-3"></i>
                         <span>5 Kalu Ezera Road, Asaga Ohafia, Abia State, Nigeria</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-[#00A859] mr-3"></i>
+                        <a href="mailto:info@obicare.org" class="hover:text-green-500 transition duration-300">info@obicare.org</a>
                     </li>
                 </ul>
             </div>
@@ -147,7 +151,7 @@
             <p class="mt-2 text-gray-400">Developed by <a href="https://github.com/techguychucks" target="_blank" rel="noopener noreferrer" class="hover:text-[#00A859] transition duration-300">Techguychucks</a></p>
         </div>
     </footer>
-    
+
     <script>
         document.getElementById('mobile-menu-button').addEventListener('click', function() {
             const mobileMenu = document.getElementById('mobile-menu');

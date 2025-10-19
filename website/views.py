@@ -5,6 +5,11 @@ from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 from django.conf import settings
 from django.urls import reverse
+# --- ADDED FOR EMAIL ---
+from django.core.mail import EmailMultiAlternatives, send_mail
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+# -----------------------
 from .models import (
     Project,
     SuccessStory,
@@ -22,8 +27,6 @@ from .models import (
     Donation,
 )
 from .forms import VolunteerForm
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
 
 
 def home(request):
@@ -73,7 +76,7 @@ def projects(request):
     """
     completed_projects = Project.objects.filter(is_completed=True).order_by('-start_date')
     upcoming_projects = Project.objects.filter(is_completed=False).order_by('start_date')
-    
+
     context = {
         'completed_projects': completed_projects,
         'upcoming_projects': upcoming_projects,
@@ -112,7 +115,7 @@ def news_detail(request, pk):
     Renders a single news article and its associated gallery items.
     """
     news_article = get_object_or_404(NewsEvent, pk=pk)
-    
+
     # Updated: Fetch gallery items using the correct related_name 'gallery'
     gallery_items = news_article.gallery.all()
 
@@ -133,6 +136,52 @@ def contact(request):
         page = ContactUsPage.objects.create()
     return render(request, 'contact.html', {'page': page})
 
+
+# --- NEW FUNCTION TO HANDLE CONTACT FORM SUBMISSION ---
+def submit_contact_form(request):
+    """
+    Handles POST submission of the contact form.
+    Sends the message as an email to info@obicare.org and redirects.
+    """
+    # 1. Ensure the request is a POST request
+    if request.method == 'POST':
+        # 2. Extract data from the submitted form (POST request)
+        name = request.POST.get('name', 'N/A')
+        from_email = request.POST.get('email', 'N/A')
+        message_body = request.POST.get('message', 'No message content.')
+
+        # 3. Build the email content
+        subject = f"New Contact Message from {name} (via Website)"
+
+        email_content = f"You have received a new message from your website contact form.\n\n"
+        email_content += f"Sender Name: {name}\n"
+        email_content += f"Sender Email: {from_email}\n\n"
+        email_content += f"--- Message Body ---\n{message_body}\n--------------------"
+
+        try:
+            # 4. Send the email to the specific recipient: info@obicare.org
+            send_mail(
+                subject,
+                email_content,
+                settings.DEFAULT_FROM_EMAIL,
+                ['info@obicare.org'], # <-- RECIPIENT SET HERE
+                fail_silently=False,
+            )
+            # 5. Success message
+            messages.success(request, 'Thank you for your message! We have received it and will get back to you shortly.')
+        except Exception as e:
+            # 6. Error message
+            print(f"Error sending contact email: {e}")
+            messages.error(request, 'An error occurred while sending your message. Please try again later.')
+
+        # 7. Always redirect back to the contact page after POST
+        return redirect('contact')
+
+    # If not POST, just redirect them back to the contact page
+    return redirect('contact')
+# --- END NEW FUNCTION ---
+
+
 def donate(request):
     """
     Renders the donate page, fetching content from the database.
@@ -144,7 +193,7 @@ def donate(request):
         page = DonatePage.objects.create()
 
     donations = DonationOption.objects.all()
-    
+
     context = {
         'page': page,
         'donations': donations,
@@ -203,7 +252,7 @@ def update_donation_status(request):
     """
     API endpoint to update the status of a donation after a successful payment.
     This view is called asynchronously from the front end.
-    
+
     MODIFIED: Now includes the URL for the success page in the response.
     """
     if request.method == 'POST':
@@ -221,7 +270,7 @@ def update_donation_status(request):
             donation.gateway = gateway
             donation.status = 'successful'
             donation.save()
-            
+
             # Use reverse() to get the URL for the thankyou page
             thankyou_url = reverse('thankyou')
 
@@ -233,43 +282,72 @@ def update_donation_status(request):
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
 
 
+# logger = logging.getLogger(__name__) # Initialize a logger
+
 def volunteer(request):
     """
     Renders the volunteer page and handles form submissions.
     Saves new volunteer applications to the database and sends an email notification.
     """
+    # Assuming VolunteerPage and VolunteerOpportunity models are imported
+    # from .models import VolunteerPage, VolunteerOpportunity
+    # Assuming VolunteerForm is imported
+    # from .forms import VolunteerForm
+
     page = VolunteerPage.objects.get(pk=1)
+    # Ensure VolunteerForm is imported
     form = VolunteerForm(request.POST or None)
 
     if request.method == 'POST':
         if form.is_valid():
             volunteer_instance = form.save()
-            messages.success(request, 'Thank you! Your volunteer application has been submitted successfully.')
-            
-            # --- EMAIL NOTIFICATION LOGIC ---
-            subject = 'New Volunteer Application Received'
-            
-            # Use a template to render the email body
-            message = render_to_string('volunteer_notification_email.txt', {
-                'volunteer': volunteer_instance,
-            })
-            
-            sender_email = settings.DEFAULT_FROM_EMAIL
-            recipient_list = [settings.NOTIFICATION_EMAIL]
-            
+
             try:
-                send_mail(subject, message, sender_email, recipient_list, fail_silently=False)
+                # --- EMAIL NOTIFICATION LOGIC ---
+
+                # Context for the email template
+                context = {
+                    'volunteer': volunteer_instance,
+                }
+
+                # 1. Render the HTML version of the email (using the .html template)
+                html_content = render_to_string('volunteer_notification_email.html', context)
+
+                # 2. Render the TXT version (using the .txt template for plain text fallback)
+                text_content = render_to_string('volunteer_notification_email.txt', context)
+
+                # 3. Define email details
+                subject = 'New Volunteer Application Received'
+
+                # Use DEFAULT_FROM_EMAIL from settings as the sender
+                sender_email = settings.DEFAULT_FROM_EMAIL
+
+                # ⬅️ SET RECIPIENT EXPLICITLY TO INFO@OBICARE.ORG
+                recipient_list = ['info@obicare.org']
+
+                # 4. Create and send the EmailMultiAlternatives object
+                email = EmailMultiAlternatives(subject, text_content, sender_email, recipient_list)
+                email.attach_alternative(html_content, "text/html")
+                email.send()
+
+                messages.success(request, 'Thank you! Your volunteer application has been submitted successfully. We will be in touch soon.')
+
             except Exception as e:
-                # Log the error but don't stop the user from submitting the form
-                print(f"Error sending email: {e}")
+                # Log the error (if logging is set up) or print it
+                # logger.error(f"Error sending volunteer notification email: {e}")
+                print(f"Error sending volunteer notification email: {e}")
+
+                # Message success to the user, but note the email issue for the admin
+                messages.error(request, 'Your application was saved, but there was a technical issue sending the notification email. We will contact you shortly.')
 
             return redirect('volunteer')
         else:
             messages.error(request, 'Please correct the errors below.')
-    
+
     context = {
         'page': page,
-        'volunteer_options': VolunteerOpportunity.objects.all(), # Simplified the variable assignment
+        # Assuming VolunteerOpportunity is imported
+        'volunteer_options': VolunteerOpportunity.objects.all(),
         'form': form,
     }
     return render(request, 'volunteer.html', context)

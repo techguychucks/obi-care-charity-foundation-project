@@ -27,8 +27,8 @@ DEBUG = False
 # Ensure your PythonAnywhere hostname and new custom domains are listed here
 ALLOWED_HOSTS = [
     'obicare.pythonanywhere.com',
-    'www.obicare.org', 
-    'obicare.org',  
+    'www.obicare.org',    
+    'obicare.org',    
 ]
 
 
@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     # Must include 'django.contrib.staticfiles' for 'collectstatic' to work
-    'django.contrib.staticfiles', 
+    'django.contrib.staticfiles',    
     'django.contrib.messages',
     'django.contrib.humanize',
     'website',
@@ -153,3 +153,30 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# =================================================================
+# --- EMAIL CONFIGURATION FOR VOLUNTEER NOTIFICATIONS ---
+# =================================================================
+
+# 1. Backend: Use the SMTP backend for production
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+# 2. SMTP Server Details (From go54mail.com settings)
+EMAIL_HOST = 'smtp.go54mail.com'  
+EMAIL_PORT = 587                 
+EMAIL_USE_TLS = True             # Corresponds to STARTTLS
+
+# 3. Authentication Credentials (Reverted to Original Password, Sender Match is the Fix)
+EMAIL_HOST_USER = 'info@obicare.org'  
+EMAIL_HOST_PASSWORD = 'ObiCareFound1234@##Ut5' 
+
+# 4. Default Sender Email (MUST MATCH EMAIL_HOST_USER)
+# This is what the user sees as the sender.
+DEFAULT_FROM_EMAIL = 'info@obicare.org'  # <--- FIX: Sender must match login user
+SERVER_EMAIL = DEFAULT_FROM_EMAIL # Used for error reporting
+
+# 5. Custom Setting for Notification Recipient
+NOTIFICATION_EMAIL = 'info@obicare.org'
+
+# =================================================================

@@ -44,7 +44,7 @@
                         {% endfor %}
                     </div>
                     {% endif %}
-                    
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label for="{{ form.first_name.id_for_label }}" class="block text-md font-medium text-gray-700">First Name</label>
@@ -99,7 +99,7 @@
                 </form>
             </div>
         </div>
-        
+
         <div class="mt-12 lg:mt-0 lg:order-1">
             <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Current Volunteer Opportunities</h2>
 
@@ -117,7 +117,7 @@
                             </div>
                         </div>
                         <div class="mt-6 text-center">
-                            <a href="#volunteer-form" 
+                            <a href="#volunteer-form"
                                 class="volunteer-btn w-full inline-block px-8 py-3 bg-[#00A859] hover:bg-[#009249] text-white font-semibold rounded-full shadow-md transition duration-300 text-base"
                                 data-opportunity-title="{{ opportunity.title }}">
                                 Volunteer Now
@@ -126,7 +126,7 @@
                     </div>
                     {% endfor %}
                 {% else %}
-                    <p class="text-center text-gray-500 col-span-full">No volunteer opportunities found at this time. Please check back later!</p>
+                    <p class="text-center text-gray-500 col-span-full">No volunteer opportunities available at this time. Please check back later!</p>
                 {% endif %}
             </div>
         </div>
@@ -146,12 +146,12 @@
         if (volunteerButtons.length === 0) {
             console.error("Error: No 'Volunteer Now' buttons with class 'volunteer-btn' were found.");
         }
-        
+
         // Initialize character counter
         if (skillsTextarea) {
             const maxLength = skillsTextarea.getAttribute('maxlength');
             charCountSpan.textContent = `${skillsTextarea.value.length}/${maxLength}`;
-            
+
             skillsTextarea.addEventListener('input', function() {
                 const currentLength = this.value.length;
                 charCountSpan.textContent = `${currentLength}/${maxLength}`;
@@ -163,11 +163,11 @@
             button.addEventListener('click', function(event) {
                 console.log("A volunteer button was clicked.");
                 const opportunityTitle = this.getAttribute('data-opportunity-title');
-                
+
                 if (skillsTextarea) {
                     skillsTextarea.value = `I am interested in the "${opportunityTitle}" position.`;
                     // Trigger an input event to update the character counter and ensure any other event listeners fire.
-                    skillsTextarea.dispatchEvent(new Event('input')); 
+                    skillsTextarea.dispatchEvent(new Event('input'));
                     console.log("Textarea value set to:", skillsTextarea.value);
                 } else {
                     console.log("Cannot set textarea value because 'id_skills' element was not found.");

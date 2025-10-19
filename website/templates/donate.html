@@ -4,7 +4,6 @@
 
 {% block content %}
 
-<!-- Donate Hero Section -->
 <section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center"
          style="background-image: url('{% static 'images/donate_hero.png' %}');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
@@ -14,7 +13,6 @@
     </div>
 </section>
 
-<!-- Donation Options Section -->
 <section class="py-20 bg-gray-100">
     <div class="container mx-auto px-6 text-center">
         <h2 class="text-4xl font-bold text-gray-900 mb-4">{{ page.options_title }}</h2>
@@ -30,7 +28,6 @@
             {% endfor %}
         </div>
 
-        <!-- Custom Donation Form -->
         <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
             <h3 class="text-2xl font-bold text-gray-900 mb-6">{{ page.form_title }}</h3>
             <form id="custom-donation-form" class="space-y-6">
@@ -45,7 +42,6 @@
                     </div>
                 </div>
                 
-                <!-- Personal details container -->
                 <div id="personal-details-container" class="space-y-6">
                     <div>
                         <input type="email" id="email" placeholder="Enter your email" required
@@ -61,7 +57,6 @@
                     </div>
                 </div>
 
-                <!-- Anonymous checkbox -->
                 <div class="flex items-center">
                     <input id="anonymous-checkbox" type="checkbox" class="h-4 w-4 text-[#00A859] focus:ring-[#00A859] border-gray-300 rounded">
                     <label for="anonymous-checkbox" class="ml-2 block text-sm text-gray-900">
@@ -76,7 +71,6 @@
                     </button>
                 </div>
                 
-                <!-- Payment options and status message container -->
                 <div id="payment-options-container" class="hidden flex flex-col space-y-4 pt-6 border-t border-gray-200">
                     <h4 class="text-lg font-semibold text-gray-800">Choose a payment method:</h4>
                     <button type="button" id="paystack-option" class="w-full bg-white text-gray-800 font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg flex items-center justify-center border-2 border-transparent hover:border-[#00A859]">
@@ -98,7 +92,6 @@
     </div>
 </section>
 
-<!-- Paystack and Flutterwave Donation Logic -->
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script src="https://checkout.flutterwave.com/v3.js"></script>
 <script>
@@ -108,7 +101,6 @@
         const amountInput = document.getElementById('amount');
         const emailInput = document.getElementById('email');
         const nameInput = document.getElementById('name');
-        const phoneInput = document.getElementById('phone');
         const anonymousCheckbox = document.getElementById('anonymous-checkbox');
         const personalDetailsContainer = document.getElementById('personal-details-container');
         const donateBtn = document.getElementById('donate-btn');
@@ -117,19 +109,30 @@
         const paymentOptionsContainer = document.getElementById('payment-options-container');
         const statusMessage = document.getElementById('status-message');
 
-        // Payment gateway test public keys
-        const PAYSTACK_PUBLIC_KEY = 'pk_test_a9632314b6a45f394912a7b93d532cc345b8ee88';
-        const FLUTTERWAVE_PUBLIC_KEY = 'FLWPUBK_TEST-aacbfdf700ca2727f30eb70897d0ca53-X';
+        // ⚠️ Placeholder Keys - DO NOT USE FOR LIVE TRANSACTIONS
+        // 🚨 REPLACE THESE WITH YOUR LIVE KEYS WHEN READY! 🚨
+        const PAYSTACK_PUBLIC_KEY = 'YOUR_LIVE_PAYSTACK_PUBLIC_KEY_HERE'; 
+        const FLUTTERWAVE_PUBLIC_KEY = 'YOUR_LIVE_FLUTTERWAVE_PUBLIC_KEY_HERE';
 
+        // Variables preserved for easy reactivation later
         let donationId = null;
         let donationAmount = null;
         let donorEmail = null;
         let donorName = null;
         let donorPhone = null;
 
+        // Message to display when donations are unavailable
+        const UNAVAILABILITY_MESSAGE = `
+            Donations are currently unavailable. 
+            We are working hard to finalize our official payment gateways and bank details to ensure a smooth and secure transaction. 
+            Thank you for your incredible generosity! 
+            To learn more or discuss an immediate contribution, please contact us at: 
+            <a href="mailto:info@obicare.org" class="text-[#00A859] underline font-bold">info@obicare.org</a>.
+        `;
+
         // Function to display messages on the page
         const showMessage = (message, type) => {
-            statusMessage.textContent = message;
+            statusMessage.innerHTML = message;
             if (type === 'success') {
                 statusMessage.className = 'mt-4 text-sm font-medium text-green-600';
             } else if (type === 'error') {
@@ -139,107 +142,36 @@
             }
         };
 
-        // Function to update donation status in the database
-        const updateDonationStatus = async (transactionId, gateway) => {
-            try {
-                const response = await fetch('/api/donations/update_status/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        id: donationId,
-                        transaction_id: transactionId,
-                        gateway: gateway,
-                    }),
-                });
-
-                const data = await response.json(); // Parse the JSON response
-
-                if (response.ok && data.success) {
-                    showMessage('Your donation was successful. Thank you!', 'success');
-                    // CRITICAL FIX: Redirect to the thank you page
-                    if (data.redirect_url) {
-                        window.location.href = data.redirect_url;
-                    }
-                } else {
-                    showMessage('Payment was successful, but there was an error updating our records. Please contact us with your transaction ID.', 'error');
-                }
-            } catch (error) {
-                console.error('Error updating donation status:', error);
-                showMessage('An unexpected error occurred. Please contact us.', 'error');
-            } finally {
-                donateBtn.disabled = false;
-                donateBtn.textContent = '{{ page.button_text }}';
-            }
+        // NEW: Function to display the unavailability alert and message
+        const showUnavailabilityMessage = () => {
+            showMessage(UNAVAILABILITY_MESSAGE, 'error');
+            alert(
+                "Donations Temporarily Unavailable.\n\n" +
+                "We are working to finalize our payment systems. Please check back soon!\n" +
+                "To learn more, please email: info@obicare.org"
+            );
         };
 
-        // Function to handle the Paystack payment
-        const payWithPaystack = () => {
-            if (!donationAmount || !donorEmail || !donationId) {
-                showMessage('An error occurred. Please try submitting the form again.', 'error');
-                return;
-            }
+        // -----------------------------------------------------------
+        // 🛑 PRESERVED, INACTIVE FUNCTIONS (DO NOT MODIFY YET) 🛑
+        // These are kept so you can easily enable them later.
+        // -----------------------------------------------------------
 
-            const handler = PaystackPop.setup({
-                key: PAYSTACK_PUBLIC_KEY,
-                email: donorEmail,
-                amount: donationAmount * 100, // Amount in kobo
-                ref: '' + Math.floor((Math.random() * 1000000000) + 1), // generates a unique reference
-                onClose: () => {
-                    showMessage('Payment window closed. You can try again.', 'info');
-                },
-                callback: (response) => {
-                    if (response.status === 'success') {
-                        updateDonationStatus(response.reference, 'Paystack');
-                    } else {
-                        showMessage('Payment failed. Please try again.', 'error');
-                    }
-                }
-            });
-            handler.openIframe();
-        };
+        const updateDonationStatus = async (transactionId, gateway) => { return; };
+        const payWithPaystack = () => { return; };
+        const payWithFlutterwave = () => { return; };
+        
+        // -----------------------------------------------------------
+        // 🛑 END INACTIVE FUNCTIONS 🛑
+        // -----------------------------------------------------------
 
-        // Function to handle the Flutterwave payment
-        const payWithFlutterwave = () => {
-            if (!donationAmount || !donorEmail || !donationId) {
-                showMessage('An error occurred. Please try submitting the form again.', 'error');
-                return;
-            }
-
-            window.FlutterwaveCheckout({
-                public_key: FLUTTERWAVE_PUBLIC_KEY,
-                tx_ref: `T-FLW-${Date.now()}`,
-                amount: donationAmount,
-                currency: "NGN",
-                customer: {
-                    email: donorEmail,
-                    name: donorName || 'Anonymous Donor'
-                },
-                customizations: {
-                    title: "Donation",
-                    description: `Donation by ${donorEmail}`,
-                },
-                callback: (data) => {
-                    if (data.status === 'successful') {
-                        updateDonationStatus(data.transaction_id, 'Flutterwave');
-                    } else {
-                        showMessage('Payment failed. Please try again.', 'error');
-                    }
-                },
-                onClose: () => {
-                    showMessage('Payment window closed. You can try again.', 'info');
-                }
-            });
-        };
 
         // Event listener for the pre-set donation cards
         donationCards.forEach(card => {
             card.addEventListener('click', () => {
                 const amount = parseFloat(card.dataset.amount);
                 amountInput.value = amount;
-                showMessage('Amount selected. Now, fill in your details and click Donate.', 'info');
-                // Scroll to the form
+                showUnavailabilityMessage(); // Show alert when amount is selected
                 document.getElementById('custom-donation-form').scrollIntoView({ behavior: 'smooth' });
             });
         });
@@ -258,68 +190,28 @@
             }
         });
 
-        // Event listener for the custom donation form submission
+        // MODIFIED: Event listener for the custom donation form submission
         customForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            donationAmount = parseFloat(amountInput.value);
-            donorEmail = emailInput.value;
-            donorName = nameInput.value;
-            donorPhone = phoneInput.value;
-            const isAnonymous = anonymousCheckbox.checked;
-
-            if (isAnonymous) {
-                if (!donationAmount) {
-                    showMessage('Please enter an amount.', 'error');
-                    return;
-                }
-            } else {
-                if (!donationAmount || !donorEmail || !nameInput.value) { // Use nameInput.value here
-                    showMessage('Please fill in all required fields.', 'error');
-                    return;
-                }
-            }
-
-            donateBtn.disabled = true;
-            donateBtn.textContent = 'Processing...';
-
-            try {
-                // First, create the donation record in the database
-                const response = await fetch('/api/donations/create/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        amount: donationAmount,
-                        is_anonymous: isAnonymous,
-                        name: isAnonymous ? null : donorName,
-                        email: isAnonymous ? null : donorEmail,
-                        phone: isAnonymous ? null : donorPhone
-                    }),
-                });
-
-                const data = await response.json();
-
-                if (response.ok && data.success) {
-                    donationId = data.donation_id;
-                    paymentOptionsContainer.classList.remove('hidden');
-                    showMessage('Please choose your preferred payment method below.', 'info');
-                } else {
-                    showMessage(data.error || 'Failed to create donation record. Please try again.', 'error');
-                }
-            } catch (error) {
-                console.error('Error creating donation record:', error);
-                showMessage('An unexpected error occurred. Please try again.', 'error');
-            } finally {
-                donateBtn.disabled = false;
-                donateBtn.textContent = '{{ page.button_text }}';
-            }
+            // Display the message and prevent further processing
+            donateBtn.disabled = false;
+            donateBtn.textContent = '{{ page.button_text }}'; // Reset button text
+            paymentOptionsContainer.classList.add('hidden'); // Hide payment options if shown
+            showUnavailabilityMessage();
         });
 
-        // Event listeners for the payment option buttons
-        paystackOptionBtn.addEventListener('click', payWithPaystack);
-        flutterwaveOptionBtn.addEventListener('click', payWithFlutterwave);
+        // MODIFIED: Event listeners for the payment option buttons
+        // These will now just show the unavailability message.
+        paystackOptionBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showUnavailabilityMessage();
+        });
+        
+        flutterwaveOptionBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showUnavailabilityMessage();
+        });
     });
 </script>
 
