@@ -1,39 +1,38 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block content %}
+<!-- SEO Block Additions Start -->
+{% block title %}{{ news_article.title|title }} - News | OBICARE Foundation{% endblock %}
 
-<script>
-    // A simple function to parse video URLs and get the embed URL
-    function getEmbedUrl(url) {
-        if (url.includes('youtube.com') || url.includes('youtu.be')) {
-            const videoId = url.split('v=')[1] || url.split('/').pop();
-            return `https://www.youtube.com/embed/${videoId}`;
-        } else if (url.includes('vimeo.com')) {
-            const videoId = url.split('/').pop();
-            return `https://player.vimeo.com/video/${videoId}`;
-        } else if (url.includes('facebook.com')) {
-            return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}`;
-        }
-        return null;
-    }
-</script>
+{% block meta_description %}
+<meta name="description" content="{{ news_article.excerpt|default:'Read the full story about this OBICARE Foundation news and event.'|striptags|truncatechars:160 }}">
+{% endblock %}
+<!-- SEO Block Additions End -->
+
+
+{% block content %}
 
 <!-- News Detail Hero Section with Background Image -->
 {% if news_article.featured_image %}
-<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center text-white" 
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center text-white"
          style="background-image: url('{{ news_article.featured_image.url }}');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 max-w-4xl px-4">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">{{ news_article.title|title|safe }}</h1>
-        <p class="text-lg md:text-xl font-light">Published on {{ news_article.published_date|date:"F j, Y" }}</p>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">
+            {{ news_article.title|title|safe }}
+        </h1>
+        <p class="text-lg md:text-xl font-light">
+            Published on {{ news_article.published_date|date:"F j, Y" }}
+        </p>
     </div>
 </section>
 {% else %}
 <!-- Fallback section if no featured image is available -->
 <section class="relative w-full py-24 bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white">
     <div class="container mx-auto px-6 max-w-4xl">
-        <h1 class="text-3xl md:text-5xl font-extrabold mb-4 text-center">{{ news_article.title|title|safe }}</h1>
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4 text-center">
+            {{ news_article.title|title|safe }}
+        </h1>
         <p class="text-sm md:text-base text-gray-600 dark:text-gray-400 text-center mb-8">
             Published on {{ news_article.published_date|date:"F j, Y" }}
         </p>
@@ -57,26 +56,27 @@
             {% for item in gallery_items %}
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden p-4">
                 {% if item.image %}
-                    <img src="{{ item.image.url }}" alt="{{ item.caption|default:'Gallery image' }}" class="w-full h-64 object-cover rounded-xl mb-4">
+                <img src="{{ item.image.url }}" alt="{{ item.caption|default:'Gallery image' }}"
+                     class="w-full h-64 object-cover rounded-xl mb-4">
                 {% elif item.video_file %}
-                    <video controls class="w-full h-64 object-cover rounded-xl mb-4">
-                        <source src="{{ item.video_file.url }}" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
+                <video controls class="w-full h-64 object-cover rounded-xl mb-4">
+                    <source src="{{ item.video_file.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
                 {% elif item.video_url %}
-                    <div class="relative w-full" style="padding-top: 56.25%;">
-                        <iframe 
-                            class="absolute top-0 left-0 w-full h-full rounded-xl" 
-                            src="{{ item.video_url }}" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                <div class="relative w-full embed-container" style="padding-top: 56.25%;"
+                     data-raw-video-url="{{ item.video_url }}">
+                    <iframe class="absolute top-0 left-0 w-full h-full rounded-xl video-iframe"
+                            src=""
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen>
-                        </iframe>
-                    </div>
+                    </iframe>
+                </div>
                 {% endif %}
 
                 {% if item.caption %}
-                    <p class="text-center mt-2 text-gray-600 dark:text-gray-400">{{ item.caption }}</p>
+                <p class="text-center mt-2 text-gray-600 dark:text-gray-400">{{ item.caption }}</p>
                 {% endif %}
             </div>
             {% endfor %}
@@ -87,9 +87,58 @@
 
 <!-- Back to News & Events Link -->
 <div class="container mx-auto px-6 mt-8 mb-16 max-w-4xl text-center">
-    <a href="{% url 'news_events' %}" class="inline-block bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition duration-300">
+    <a href="{% url 'news_events' %}"
+       class="inline-block bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition duration-300">
         <i class="fas fa-arrow-left mr-2"></i> Back to News & Events
     </a>
 </div>
 
-{% endblock %}
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    // A simple function to parse video URLs and get the embed URL
+    function getEmbedUrl(url) {
+        if (!url) return null;
+
+        if (url.includes('youtube.com/watch') || url.includes('youtu.be')) {
+            let videoId = null;
+            if (url.includes('watch?v=')) {
+                videoId = url.split('v=')[1].split('&')[0];
+            } else if (url.includes('youtu.be/')) {
+                videoId = url.split('/').pop().split('?')[0];
+            }
+            return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+        } else if (url.includes('vimeo.com')) {
+            const videoId = url.split('/').pop().split('?')[0];
+            return videoId ? `https://player.vimeo.com/video/${videoId}` : null;
+        } else if (url.includes('facebook.com')) {
+            return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=0`;
+        }
+        if (url.includes('embed/') || url.includes('player.vimeo.com')) {
+            return url;
+        }
+        return null;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const embedContainers = document.querySelectorAll('.embed-container');
+
+        embedContainers.forEach(container => {
+            const rawUrl = container.dataset.rawVideoUrl;
+            const embedUrl = getEmbedUrl(rawUrl);
+            const iframe = container.querySelector('.video-iframe');
+
+            if (iframe && embedUrl) {
+                iframe.src = embedUrl;
+            } else if (iframe) {
+                const errorText = document.createElement('p');
+                errorText.className = 'text-center text-red-500 pt-8';
+                errorText.textContent = 'Invalid video link provided.';
+                container.style.paddingTop = '0';
+                container.replaceChildren(errorText);
+            }
+        });
+    });
+</script>
+{% endblock extra_js %}

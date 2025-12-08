@@ -1,10 +1,14 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Success Stories | Witness the Impact of Your Support{% endblock title %}
+{% block meta_description %}
+Read inspiring success stories from beneficiaries and communities transformed by the ObiCare Charity Foundation. See the real-world impact of your generosity.
+{% endblock meta_description %}
+
 {% block content %}
 
-<!-- Success Stories Hero Section -->
-<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center" 
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center"
          style="background-image: url('{% static 'images/stories_hero.png' %}');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-white max-w-4xl px-4">
@@ -13,30 +17,45 @@
     </div>
 </section>
 
-<!-- Stories Grid Section -->
 <section class="py-20 bg-gray-100">
     <div class="container mx-auto px-6">
         <h2 class="text-4xl font-bold text-gray-900 text-center mb-12">Inspiring Transformations</h2>
         {% if stories %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {% for story in stories %}
-            <!-- Added data attributes and cursor-pointer to enable modal functionality -->
-            <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 cursor-pointer" 
-                 data-story-name="{{ story.name|safe }}" 
-                 data-story-location="{{ story.location|safe }}"
-                 data-story-image-url="{{ story.featured_image.url }}"
-                 data-story-content="{{ story.content|safe }}">
-                <img src="{{ story.featured_image.url }}" alt="{{ story.name }}" class="w-full h-64 object-cover rounded-t-2xl">
+
+            {% with initial=story.name|first|upper %}
+            <div class="story-card bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 cursor-pointer"
+                 onclick="openStoryModal(this)"
+                 data-name="{{ story.name|safe }}"
+                 data-location="{{ story.location|safe }}"
+                 data-content="{{ story.content|safe }}"
+                 data-image="{% if story.featured_image %}{{ story.featured_image.url }}{% else %}__NO_IMAGE_PLACEHOLDER__{% endif %}"
+                 data-initial="{{ initial }}">
+
+                {% if story.featured_image %}
+                    <div class="w-full h-64 bg-gray-100 flex items-center justify-center overflow-hidden rounded-t-2xl">
+                        <img src="{{ story.featured_image.url }}" alt="{{ story.name }}"
+                             class="w-full h-full object-contain object-center">
+                    </div>
+                {% else %}
+                    <div class="w-full h-64 bg-gray-300 flex items-center justify-center rounded-t-2xl">
+                        <div class="w-28 h-28 flex items-center justify-center bg-[#FF6E19] text-white rounded-full text-5xl font-bold shadow-lg">
+                            {{ initial }}
+                        </div>
+                    </div>
+                {% endif %}
+
                 <div class="p-6">
                     <h3 class="text-2xl font-semibold text-gray-900 mb-2">{{ story.name|safe }}</h3>
                     <div class="flex items-center text-gray-500 text-sm mb-4">
                         <i class="fas fa-map-marker-alt mr-2"></i>
                         <span>{{ story.location|safe }}</span>
                     </div>
-                    <!-- Truncated text for the card view -->
                     <p class="text-gray-600 leading-relaxed">{{ story.content|striptags|truncatewords:40|safe }}</p>
                 </div>
             </div>
+            {% endwith %}
             {% endfor %}
         </div>
         {% else %}
@@ -45,83 +64,97 @@
     </div>
 </section>
 
-<!-- Full-screen modal to display the entire success story -->
-<div id="story-modal" class="fixed inset-0 z-50 overflow-y-auto bg-gray-900 bg-opacity-75 hidden flex items-center justify-center p-4">
-    <div class="relative bg-white rounded-xl shadow-lg max-w-3xl w-full mx-auto p-6 overflow-hidden transform transition-all duration-300 sm:p-8 md:p-10">
-        <!-- Close button for the modal -->
-        <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none transition-transform duration-200 transform hover:rotate-90">
+<div id="story-modal" class="fixed inset-0 z-50 overflow-y-auto bg-gray-900 bg-opacity-75 hidden flex items-start justify-center p-4">
+    <div class="relative bg-white rounded-xl shadow-lg max-w-3xl w-full mx-auto mt-12 mb-12 overflow-hidden transform transition-all duration-300 sm:p-4 md:p-6">
+
+        <button onclick="closeStoryModal()" class="absolute top-4 right-4 z-10 text-gray-400 hover:text-gray-600 focus:outline-none transition-transform duration-200 transform hover:rotate-90">
             <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
-        <!-- Modal content container -->
-        <div id="modal-content" class="flex flex-col md:flex-row md:space-x-8">
-            <div class="w-full md:w-1/2 flex-shrink-0 mb-6 md:mb-0">
-                <!-- Image for the full story -->
-                <img id="modal-image" src="" alt="" class="w-full rounded-lg object-cover h-64 md:h-full">
+
+        <div id="modal-content" class="flex flex-col md:flex-row md:space-x-8 p-4">
+            <div class="w-full md:w-1/2 flex-shrink-0 mb-6 md:mb-0 modal-image-container">
+                <div class="w-full h-64 md:h-full bg-gray-100 flex items-center justify-center overflow-hidden rounded-lg">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-contain object-center rounded-lg">
+                </div>
             </div>
-            <div class="w-full md:w-1/2">
-                <!-- Story location -->
-                <div class="flex items-center text-gray-500 text-sm mb-2">
+            <div class="w-full md:w-1/2 overflow-y-auto max-h-[70vh]">
+                <div class="flex items-center text-gray-500 text-sm mb-2 pt-1">
                     <i class="fas fa-map-marker-alt mr-2"></i>
                     <span id="modal-location"></span>
                 </div>
-                <!-- Story title -->
                 <h3 id="modal-title" class="text-3xl font-bold text-gray-900 mb-4"></h3>
-                <!-- Full story content -->
                 <div id="modal-story" class="text-gray-700 leading-relaxed space-y-4"></div>
             </div>
+        </div>
+
+        <div class="flex justify-center p-4 border-t border-gray-100 mt-4 md:mt-0">
+            <button onclick="closeStoryModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg transition duration-300">Close</button>
         </div>
     </div>
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', function() {
         const modal = document.getElementById('story-modal');
-        const closeModalBtn = document.getElementById('close-modal-btn');
-        const storyCards = document.querySelectorAll('.cursor-pointer'); // Select all cards with the new class
-
         const modalTitle = document.getElementById('modal-title');
         const modalLocation = document.getElementById('modal-location');
         const modalImage = document.getElementById('modal-image');
         const modalStory = document.getElementById('modal-story');
+        const PLACEHOLDER_STRING = '__NO_IMAGE_PLACEHOLDER__';
 
-        // Function to open the modal and populate with data
-        const openModal = (story) => {
-            modalTitle.textContent = story.name;
-            modalLocation.textContent = story.location;
-            modalImage.src = story.image;
-            modalImage.alt = story.name;
-            // Use innerHTML to render the full story content, including any HTML tags
-            modalStory.innerHTML = story.content; 
+        const openStoryModal = (cardElement) => {
+            const storyData = {
+                name: cardElement.getAttribute('data-name'),
+                location: cardElement.getAttribute('data-location'),
+                image: cardElement.getAttribute('data-image'),
+                content: cardElement.getAttribute('data-content'),
+                initial: cardElement.getAttribute('data-initial')
+            };
+
+            const isPlaceholder = storyData.image === PLACEHOLDER_STRING;
+
+            modalTitle.textContent = storyData.name;
+            modalLocation.textContent = storyData.location;
+            modalStory.innerHTML = storyData.content;
+
+            if (isPlaceholder) {
+                modalImage.style.display = 'none';
+                let initialsDiv = document.getElementById('modal-initials-placeholder');
+                if (!initialsDiv) {
+                    initialsDiv = document.createElement('div');
+                    initialsDiv.id = 'modal-initials-placeholder';
+                    initialsDiv.className = 'w-full h-64 md:h-full bg-gray-300 flex items-center justify-center rounded-lg';
+                    initialsDiv.innerHTML = '<div class="w-36 h-36 flex items-center justify-center bg-[#FF6E19] text-white rounded-full text-7xl font-bold shadow-lg"></div>';
+                    modalImage.parentNode.appendChild(initialsDiv);
+                }
+                initialsDiv.querySelector('div').textContent = storyData.initial;
+                initialsDiv.style.display = 'flex';
+            } else {
+                let initialsDiv = document.getElementById('modal-initials-placeholder');
+                if (initialsDiv) {
+                    initialsDiv.style.display = 'none';
+                }
+                modalImage.src = storyData.image;
+                modalImage.style.display = 'block';
+            }
+
             modal.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden'); // Prevents background scrolling
+            document.body.classList.add('overflow-hidden');
         };
 
-        // Function to close the modal
-        const closeModal = () => {
+        const closeStoryModal = () => {
             modal.classList.add('hidden');
             document.body.classList.remove('overflow-hidden');
         };
 
-        // Add a click event listener to each story card
-        storyCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const storyData = {
-                    name: card.getAttribute('data-story-name'),
-                    location: card.getAttribute('data-story-location'),
-                    image: card.getAttribute('data-story-image-url'),
-                    content: card.getAttribute('data-story-content'),
-                };
-                openModal(storyData);
-            });
-        });
+        window.openStoryModal = openStoryModal;
+        window.closeStoryModal = closeStoryModal;
 
-        // Add event listeners to close the modal
-        closeModalBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (event) => {
-            if (event.target === modal) { // Close modal if user clicks on the backdrop
-                closeModal();
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeStoryModal();
             }
         });
     });

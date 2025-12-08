@@ -1,9 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}News & Events | OBICARE Foundation{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Stay informed about the latest news, upcoming events, community impact, and achievements of the OBICARE Foundation.">
+{% endblock %}
+
 {% block content %}
 <!-- News & Events Hero Section -->
-<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center" 
+<section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center"
          style="background-image: url('{% static 'images/news_hero.png' %}');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-white max-w-4xl px-4">
@@ -24,7 +30,7 @@
                     <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
                         <div class="relative w-full aspect-[4/3] overflow-hidden">
                             {% if news_article.featured_image %}
-                            <img src="{{ news_article.featured_image.url }}" alt="{{ news_article.title }}" 
+                            <img src="{{ news_article.featured_image.url }}" alt="{{ news_article.title }}"
                                  class="w-full h-full object-cover">
                             {% else %}
                             <img src="{% static 'images/placeholder_news.png' %}" alt="No image available"

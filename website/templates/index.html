@@ -1,6 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}OBICARE Charity Foundation - Enriching Lives, Supporting Development in Nigeria{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="OBICARE Charity Foundation is committed to strategic development in Nigerian communities through education, youth empowerment, public health, and essential social amenities. Join us to make an impact.">
+{% endblock %}
+
 {% block content %}
 
 <!-- Hero Section with an Image Carousel -->
@@ -145,7 +151,8 @@
                 </div>
             </div>
             {% empty %}
-            <p class="col-span-full text-center text-gray-500">No upcoming projects or events to display. Please check back soon!</p>
+            <p class="col-span-full text-center text-gray-500">No upcoming projects or events to display. Please check back soon! In the meantime, you can explore our already <a href="{% url 'projects' %}" class="text-[#00A859] hover:text-[#008B48] font-bold underline transition duration-300">Completed Projects</a>.</p></p>
+
             {% endfor %}
         </div>
 
@@ -167,11 +174,12 @@
             {% for testimonial in testimonials %}
             <div class="bg-gray-100 p-8 rounded-2xl shadow-lg relative pt-20 flex flex-col justify-center">
                 <img src="{% if testimonial.featured_image %}{{ testimonial.featured_image.url }}{% else %}https://placehold.co/100x100/E5E7EB/6B7280?text={{ testimonial.name|first|upper }}{% endif %}" alt="{{ testimonial.name }}" class="w-24 h-24 rounded-full mx-auto absolute inset-x-0 -top-12 z-10 shadow-lg object-cover border-4 border-white">
+                <p class="text-base text-gray-500 font-bold">{{ testimonial.title|safe }}</p>
                 <blockquote class="text-lg md:text-xl text-gray-700 italic mt-4">
                     {{ testimonial.content|striptags|truncatewords:25|safe }}
                 </blockquote>
-                <p class="mt-4 text-gray-900 font-semibold">- {{ testimonial.name|safe }}</p>
-                <p class="text-sm text-gray-500">{{ testimonial.title|safe }} from {{ testimonial.location|safe }}</p>
+                <p class="mt-4 text-gray-900 font-semibold">{{ testimonial.name|safe }}</p>
+                <p class="text-sm text-gray-500">{{ testimonial.location|safe }}</p>
             </div>
             {% empty %}
             <p class="col-span-full text-center text-gray-500">No testimonials to display.</p>

@@ -2,6 +2,12 @@
 {% load static %}
 {% load humanize %}
 
+{% block title %}Donate to OBICARE Charity Foundation - Support Education & Healthcare in Nigeria{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Make a secure donation to OBICARE Charity Foundation to support vulnerable children and widows in Abia State, Nigeria. Your generosity funds education, healthcare, and community empowerment.">
+{% endblock %}
+
 {% block content %}
 
 <section class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-center"
@@ -41,7 +47,7 @@
                                class="block w-full rounded-md border-gray-300 shadow-sm focus:outline-none focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859] p-4 pl-10 text-xl font-semibold">
                     </div>
                 </div>
-                
+
                 <div id="personal-details-container" class="space-y-6">
                     <div>
                         <input type="email" id="email" placeholder="Enter your email" required
@@ -63,14 +69,14 @@
                         Donate Anonymously
                     </label>
                 </div>
-                
+
                 <div>
                     <button type="submit" id="donate-btn"
                             class="w-full bg-[#FF6E19] hover:bg-[#E56300] text-white font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg">
                         <i class="fas fa-hand-holding-heart mr-2"></i> {{ page.button_text }}
                     </button>
                 </div>
-                
+
                 <div id="payment-options-container" class="hidden flex flex-col space-y-4 pt-6 border-t border-gray-200">
                     <h4 class="text-lg font-semibold text-gray-800">Choose a payment method:</h4>
                     <button type="button" id="paystack-option" class="w-full bg-white text-gray-800 font-semibold py-4 rounded-full shadow-lg transition duration-300 text-lg flex items-center justify-center border-2 border-transparent hover:border-[#00A859]">
@@ -111,7 +117,7 @@
 
         // ⚠️ Placeholder Keys - DO NOT USE FOR LIVE TRANSACTIONS
         // 🚨 REPLACE THESE WITH YOUR LIVE KEYS WHEN READY! 🚨
-        const PAYSTACK_PUBLIC_KEY = 'YOUR_LIVE_PAYSTACK_PUBLIC_KEY_HERE'; 
+        const PAYSTACK_PUBLIC_KEY = 'YOUR_LIVE_PAYSTACK_PUBLIC_KEY_HERE';
         const FLUTTERWAVE_PUBLIC_KEY = 'YOUR_LIVE_FLUTTERWAVE_PUBLIC_KEY_HERE';
 
         // Variables preserved for easy reactivation later
@@ -123,10 +129,10 @@
 
         // Message to display when donations are unavailable
         const UNAVAILABILITY_MESSAGE = `
-            Donations are currently unavailable. 
-            We are working hard to finalize our official payment gateways and bank details to ensure a smooth and secure transaction. 
-            Thank you for your incredible generosity! 
-            To learn more or discuss an immediate contribution, please contact us at: 
+            Donations are currently unavailable.
+            We are working hard to finalize our official payment gateways and bank details to ensure a smooth and secure transaction.
+            Thank you for your incredible generosity!
+            To learn more or discuss an immediate contribution, please contact us at:
             <a href="mailto:info@obicare.org" class="text-[#00A859] underline font-bold">info@obicare.org</a>.
         `;
 
@@ -160,7 +166,7 @@
         const updateDonationStatus = async (transactionId, gateway) => { return; };
         const payWithPaystack = () => { return; };
         const payWithFlutterwave = () => { return; };
-        
+
         // -----------------------------------------------------------
         // 🛑 END INACTIVE FUNCTIONS 🛑
         // -----------------------------------------------------------
@@ -207,7 +213,7 @@
             e.preventDefault();
             showUnavailabilityMessage();
         });
-        
+
         flutterwaveOptionBtn.addEventListener('click', (e) => {
             e.preventDefault();
             showUnavailabilityMessage();

@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',    
     'django.contrib.messages',
     'django.contrib.humanize',
+    # --- START SITEMAP ADDITION ---
+    'django.contrib.sitemaps', # ADDED for Sitemaps Framework
+    # --- END SITEMAP ADDITION ---
     'website',
     'ckeditor',
     'widget_tweaks',
@@ -164,8 +167,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 
 # 2. SMTP Server Details (From go54mail.com settings)
 EMAIL_HOST = 'smtp.go54mail.com'  
-EMAIL_PORT = 587                 
-EMAIL_USE_TLS = True             # Corresponds to STARTTLS
+EMAIL_PORT = 587              
+EMAIL_USE_TLS = True            # Corresponds to STARTTLS
 
 # 3. Authentication Credentials (Reverted to Original Password, Sender Match is the Fix)
 EMAIL_HOST_USER = 'info@obicare.org'  

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Favicon -->
     <link rel="icon" href="{% static 'images/obicarelogo.png' %}">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}" />
     <title>{% block title %}Obicare Charity Foundation{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/tailwind_output.css' %}">
     <!-- Updated Font Awesome to a newer version that includes the 'X' icon -->
@@ -153,13 +154,52 @@
     </footer>
 
     <script>
+        // MOBILE MENU TOGGLE SCRIPT
         document.getElementById('mobile-menu-button').addEventListener('click', function() {
             const mobileMenu = document.getElementById('mobile-menu');
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Hero Image Carousel Script
-        document.addEventListener('DOMContentLoaded', () => {
+        // =============================================================
+        // MODAL SCRIPT (GLOBAL FUNCTIONS FOR PROJECTS PAGE)
+        // =============================================================
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                // Show modal and force display flex
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+                // Disable background scroll
+                document.body.classList.add('overflow-hidden');
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                // Hide modal and force display none
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+                // Re-enable background scroll
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // DOMContentLoaded Listener (for backdrop close and carousel)
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Add event listener to close modal when clicking outside of it (the backdrop)
+            // Note: This relies on the modal element having the ID, fixed, and bg-black classes.
+            document.querySelectorAll('.fixed.inset-0.bg-black').forEach(modalBackdrop => {
+                modalBackdrop.addEventListener('click', function(e) {
+                    // Check if the click was on the backdrop itself, not inside the modal content
+                    if (e.target.id && e.target.id.startsWith('upcomingModal') || e.target.id.startsWith('completedModal')) {
+                        closeModal(e.target.id);
+                    }
+                });
+            });
+
+            // 2. Hero Image Carousel Script (Original code from your base.html)
             const carouselItems = document.querySelectorAll('.carousel-item');
             if (carouselItems.length > 0) {
                 let currentItem = 0;

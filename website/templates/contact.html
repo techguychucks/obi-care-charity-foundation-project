@@ -2,6 +2,12 @@
 {% load static %}
 {% load widget_tweaks %}
 
+{% block title %}Contact OBICARE Charity Foundation - Get In Touch Nigeria{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Contact the OBICARE Charity Foundation in Abia State, Nigeria. Find our address, email, or use the form to send us a message about donations, partnership, or support.">
+{% endblock %}
+
 {% block content %}
 
 <!-- Hero Section -->
@@ -46,31 +52,31 @@
                     <div>
                         <label for="name" class="block text-md font-medium text-gray-700">Full Name</label>
                         <input type="text" name="name" id="name" required
-                               class="mt-1 block w-full rounded-md border-transparent shadow-md 
-                                      focus:border-[#00A859] focus:ring-2 focus:ring-[#00A859] 
+                               class="mt-1 block w-full rounded-md border-transparent shadow-md
+                                      focus:border-[#00A859] focus:ring-2 focus:ring-[#00A859]
                                       focus:outline-none p-3">
                     </div>
 
                     <div>
                         <label for="email" class="block text-md font-medium text-gray-700">Email Address</label>
                         <input type="email" name="email" id="email" required
-                               class="mt-1 block w-full rounded-md border-transparent shadow-md 
-                                      focus:border-[#00A859] focus:ring-2 focus:ring-[#00A859] 
+                               class="mt-1 block w-full rounded-md border-transparent shadow-md
+                                      focus:border-[#00A859] focus:ring-2 focus:ring-[#00A859]
                                       focus:outline-none p-3">
                     </div>
 
                     <div>
                         <label for="message" class="block text-md font-medium text-gray-700">Message</label>
                         <textarea id="message" name="message" rows="5" required
-                                  class="mt-1 block w-full rounded-md border-transparent shadow-md 
-                                         focus:border-[#00A859] focus:ring-2 focus:ring-[#00A859] 
+                                  class="mt-1 block w-full rounded-md border-transparent shadow-md
+                                         focus:border-[#00A859] focus:ring-2 focus:ring-[#00A859]
                                          focus:outline-none p-3"
                                   placeholder="Write your message here..."></textarea>
                     </div>
 
                     <div>
                         <button type="submit"
-                                class="w-full bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-4 
+                                class="w-full bg-[#00A859] hover:bg-[#008B48] text-white font-semibold py-4
                                        rounded-full shadow-lg transition duration-300 text-lg">
                             <i class="fas fa-paper-plane mr-2"></i> Send Message
                         </button>
@@ -100,8 +106,8 @@
                     </div>
                 </div>
 
-                <img src="{% static 'images/contact_image.png' %}" 
-                     alt="Contact Us" 
+                <img src="{% static 'images/contact_image.png' %}"
+                     alt="Contact Us"
                      class="rounded-2xl shadow-xl mt-10 transform hover:scale-105 transition duration-300 w-full">
             </div>
         </div>
